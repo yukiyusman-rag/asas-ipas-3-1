@@ -1257,27 +1257,32 @@
     async function callGemini(promptText, expectJson = false) {
       const apiKey = getApiKey();
       if (!apiKey) throw new Error("NO_API_KEY");
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const body = {
-        contents: [{ parts: [{ text: promptText }] }],
-        generationConfig: expectJson ? { responseMimeType: "application/json", temperature: 0.3 } : { temperature: 0.5 }
-      };
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"];
+      let lastErr = null;
+      for (const model of models) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const body = { contents: [{ parts: [{ text: promptText }] }] };
+        if (expectJson) body.generationConfig = { responseMimeType: "application/json" };
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          lastErr = new Error(errData?.error?.message || `HTTP ${res.status}`);
+          if (res.status === 404) continue;
+          throw lastErr;
+        }
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (expectJson) {
+          const cleaned = text.replace(/```json|```/g, "").trim();
+          return JSON.parse(cleaned);
+        }
+        return text;
       }
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      if (expectJson) {
-        const cleaned = text.replace(/```json|```/g, "").trim();
-        return JSON.parse(cleaned);
-      }
-      return text;
+      throw lastErr || new Error("Semua model Gemini tidak tersedia.");
     }
 
     async function evaluateEssayWithAI(q, userAnswer) {
@@ -1915,7 +1920,7 @@ Kembalikan HANYA JSON valid dengan struktur persis berikut:
               try {
                 store[q.id].aiEval = await evaluateEssayWithAI(q, ta.value);
               } catch (err) {
-                showToast("Gagal terhubung ke Gemini API, beralih ke Self-Assessment.", "warning");
+                showToast(`Gagal Gemini API (${err.message}), beralih ke Self-Assessment.`, "warning");
                 store[q.id].aiEval = null;
               }
               store[q.id].aiLoading = false;
