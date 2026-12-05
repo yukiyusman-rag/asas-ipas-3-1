@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis IPAS Kelas 3 — ASAS Ganjil 2026/2027</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+          IPAS
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">Kuis IPAS Kelas 3 (Semester 1)</h1>
+          <p class="text-[11px] text-slate-500 truncate hidden sm:block">ASAS Ganjil 2026/2027 • 30 Indikator Lengkap</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (Desktop) -->
+      <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl gap-1" aria-label="Navigasi Mode">
+        <button id="navHomeBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Peta Materi</button>
+        <button id="navPracticeBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Mode Latihan</button>
+        <button id="navExamBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Simulasi Ujian</button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div id="examTimerBadge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-mono text-xs font-bold">
+          <span>⏱</span>
+          <span id="examTimerText">60:00</span>
+        </div>
+
+        <button id="copyHtmlBtn" title="Salin seluruh kode index.html" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+          <span>📋</span>
+          <span>Copy HTML</span>
+        </button>
+
+        <button id="downloadHtmlBtn" title="Unduh file index.html" class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+          <span>⬇️</span>
+          <span>Unduh</span>
+        </button>
+
+        <button id="openSettingsBtn" title="Pengaturan Gemini API Key" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+          <span>⚙️</span>
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+        </button>
+
+        <button id="openResetBtn" title="Reset Progres" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium transition-colors">
+          <span>↺</span>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Mode Bar -->
+    <div class="md:hidden border-t border-slate-100 px-3 py-1.5 flex items-center justify-between gap-1 bg-slate-50">
+      <div class="flex items-center gap-1 flex-1">
+        <button id="navHomeBtnMobile" class="flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all">Materi</button>
+        <button id="navPracticeBtnMobile" class="flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all">Latihan</button>
+        <button id="navExamBtnMobile" class="flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all">Ujian</button>
+      </div>
+      <button id="copyHtmlBtnMobile" class="px-2 py-1 rounded-md border border-slate-200 bg-white text-[11px] font-medium text-slate-700">📋 HTML</button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5"></main>
+
+  <!-- Slide-over AI Tutor Panel -->
+  <div id="tutorOverlay" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="tutorDrawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[420px] bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-emerald-600 text-white">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🤖</span>
+        <div>
+          <h2 class="text-sm font-bold leading-tight">Tutor AI IPAS Kelas 3</h2>
+          <p id="tutorContextLabel" class="text-[11px] text-emerald-100">Membaca konteks soal aktif</p>
+        </div>
+      </div>
+      <button id="closeTutorBtn" class="w-8 h-8 rounded-lg hover:bg-emerald-500 flex items-center justify-center text-white font-bold">✕</button>
+    </div>
+
+    <div id="tutorMessages" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3 bg-slate-50 text-sm"></div>
+
+    <div class="p-3 border-t border-slate-200 bg-white space-y-2.5">
+      <div class="flex flex-wrap gap-1.5">
+        <button data-quick-prompt="Jelaskan dengan analogi sederhana" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium border border-emerald-200 transition-colors">💡 Analogi sederhana</button>
+        <button data-quick-prompt="Kenapa jawaban saya kurang lengkap?" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium border border-emerald-200 transition-colors">🔍 Cek kekurangan</button>
+        <button data-quick-prompt="Beri contoh kasus lain di kehidupan sehari-hari" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium border border-emerald-200 transition-colors">📝 Contoh sehari-hari</button>
+        <button data-quick-prompt="Beri tips mudah menghafal materi ini" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium border border-emerald-200 transition-colors">🧠 Tips hafalan</button>
+      </div>
+      <form id="tutorForm" class="flex gap-2">
+        <input id="tutorInput" type="text" placeholder="Tanya Tutor AI tentang soal ini..." class="flex-1 px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0">Kirim</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Settings Modal (API Key) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 space-y-4 animate-fade">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">⚙️ Pengaturan Gemini API Key</h3>
+        <button id="closeSettingsBtn" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Masukkan Gemini API Key pribadi Anda untuk mengaktifkan <strong>Penilaian Esai Semantik AI</strong> dan <strong>Tutor AI</strong>. Key disimpan hanya di browser Anda (<code class="bg-slate-100 px-1 rounded">localStorage</code>). Tanpa API Key, mode <em>Self-Assessment Checklist</em> tetap berfungsi penuh.
+      </p>
+      <div class="space-y-1.5">
+        <label for="apiKeyInput" class="block text-xs font-semibold text-slate-700">Gemini API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      <div class="flex items-center justify-between pt-2 gap-2">
+        <button id="clearApiKeyBtn" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">Hapus Key</button>
+        <div class="flex gap-2">
+          <button id="cancelSettingsBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+          <button id="saveApiKeyBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Simpan Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4 animate-fade">
+      <h3 class="text-base font-bold text-slate-900">Reset Semua Progres?</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Seluruh jawaban Latihan, hasil Simulasi Ujian, dan skor IPAS yang tersimpan di browser akan dihapus. API Key tetap aman tersimpan.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Ya, Reset Progres</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let PRISTINE_HTML = "";
+    document.addEventListener("DOMContentLoaded", () => {
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    });
+
+    // =========================================================================
+    // 1. INLINE SVG ILLUSTRATIONS (100% Standalone)
+    // =========================================================================
+    const SVGS = {
+      silsilah: `
+        <svg viewBox="0 0 360 165" class="w-full max-w-sm mx-auto rounded-xl border border-amber-200 bg-amber-50/70">
+          <rect width="360" height="165" fill="#fffbeb"/>
+          <text x="180" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Bagan Asal-Usul (Silsilah Keluarga)</text>
+          <!-- Grandparents -->
+          <rect x="65" y="32" width="90" height="26" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+          <text x="110" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Kakek &amp; Nenek</text>
+          <rect x="205" y="32" width="90" height="26" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+          <text x="250" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Kakek &amp; Nenek</text>
+          <!-- Lines down -->
+          <line x1="110" y1="58" x2="110" y2="78" stroke="#b45309" stroke-width="1.5"/>
+          <line x1="250" y1="58" x2="250" y2="78" stroke="#b45309" stroke-width="1.5"/>
+          <!-- Parents -->
+          <rect x="75" y="78" width="70" height="26" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+          <text x="110" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Ayah</text>
+          <rect x="215" y="78" width="70" height="26" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+          <text x="250" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Ibu</text>
+          <line x1="145" y1="91" x2="215" y2="91" stroke="#c2410c" stroke-width="1.5"/>
+          <line x1="180" y1="91" x2="180" y2="122" stroke="#c2410c" stroke-width="1.5"/>
+          <!-- Children -->
+          <line x1="90" y1="122" x2="270" y2="122" stroke="#c2410c" stroke-width="1.5"/>
+          <rect x="55" y="122" width="70" height="26" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+          <text x="90" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Anak 1</text>
+          <rect x="145" y="122" width="70" height="26" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+          <text x="180" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Anak 2</text>
+          <rect x="235" y="122" width="70" height="26" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+          <text x="270" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Anak 3</text>
+        </svg>
+      `,
+      kulit: `
+        <svg viewBox="0 0 360 155" class="w-full max-w-sm mx-auto rounded-xl border border-rose-200 bg-rose-50/40">
+          <rect width="360" height="155" fill="#fff1f2"/>
+          <text x="180" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Penampang 3 Lapisan Kulit Manusia</text>
+          <!-- Layer 1: Epidermis -->
+          <rect x="35" y="34" width="165" height="24" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+          <text x="117" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12">Lapisan Terluar (Ari)</text>
+          <!-- Layer 2: Dermis -->
+          <rect x="35" y="58" width="165" height="40" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="117" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">Lapisan Tengah (Jangat)</text>
+          <!-- Layer 3: Hipodermis -->
+          <rect x="35" y="98" width="165" height="36" fill="#fde047" stroke="#a16207" stroke-width="1.5"/>
+          <text x="117" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#713f12">Lapisan Bawah (Lemak)</text>
+          <!-- Labels -->
+          <line x1="200" y1="46" x2="225" y2="46" stroke="#c2410c" stroke-width="1.5"/>
+          <text x="230" y="49" font-size="10" font-weight="700" fill="#9a3412">Epidermis</text>
+          <line x1="200" y1="78" x2="225" y2="78" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="230" y="81" font-size="10" font-weight="700" fill="#991b1b">Dermis</text>
+          <line x1="200" y1="116" x2="225" y2="116" stroke="#a16207" stroke-width="1.5"/>
+          <text x="230" y="119" font-size="10" font-weight="700" fill="#854d0e">Hipodermis</text>
+        </svg>
+      `,
+      mata: `
+        <svg viewBox="0 0 360 155" class="w-full max-w-sm mx-auto rounded-xl border border-sky-200 bg-sky-50">
+          <rect width="360" height="155" fill="#f0f9ff"/>
+          <text x="180" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Bagian Luar Mata Manusia</text>
+          <!-- Eyebrow -->
+          <path d="M90 46 Q140 30 190 46" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round"/>
+          <!-- Eye outline -->
+          <path d="M85 88 Q140 50 195 88 Q140 126 85 88 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <!-- Iris -->
+          <circle cx="140" cy="88" r="21" fill="#78350f"/>
+          <!-- Pupil -->
+          <circle cx="140" cy="88" r="9" fill="#0f172a"/>
+          <circle cx="144" cy="84" r="3" fill="#ffffff"/>
+          <!-- Labels -->
+          <line x1="175" y1="38" x2="225" y2="38" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="230" y="42" font-size="10" font-weight="700" fill="#0369a1">Alis (tahan keringat)</text>
+          <line x1="158" y1="78" x2="225" y2="72" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="230" y="76" font-size="10" font-weight="700" fill="#0369a1">Iris (beri warna mata)</text>
+          <line x1="146" y1="92" x2="225" y2="104" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="230" y="108" font-size="10" font-weight="700" fill="#0369a1">Pupil (atur cahaya)</text>
+        </svg>
+      `,
+      uang3d: `
+        <svg viewBox="0 0 360 130" class="w-full max-w-sm mx-auto rounded-xl border border-emerald-200 bg-emerald-50">
+          <rect width="360" height="130" fill="#ecfdf5"/>
+          <text x="180" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Metode Pemeriksaan Keaslian Uang Rupiah</text>
+          <rect x="20" y="38" width="96" height="72" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="68" y="66" text-anchor="middle" font-size="18">👀</text>
+          <text x="68" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">1. Dilihat</text>
+          <text x="68" y="101" text-anchor="middle" font-size="9" fill="#64748b">Warna &amp; benang</text>
+          <rect x="132" y="38" width="96" height="72" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="180" y="66" text-anchor="middle" font-size="18">✋</text>
+          <text x="180" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">2. Diraba</text>
+          <text x="180" y="101" text-anchor="middle" font-size="9" fill="#64748b">Terasa kasar</text>
+          <rect x="244" y="38" width="96" height="72" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="292" y="66" text-anchor="middle" font-size="18">💡</text>
+          <text x="292" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">3. Diterawang</text>
+          <text x="292" y="101" text-anchor="middle" font-size="9" fill="#64748b">Gambar pahlawan</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 2. CURRICULUM CHAPTERS & 30 PRACTICE QUESTIONS (KISI-KISI 1-30)
+    // =========================================================================
+    const CHAPTERS = [
+      { id: "bab1", name: "Bab 1: Keluarga, Peran & Silsilah", color: "amber", desc: "Sebutan anak pertama, tugas anak di rumah, kebiasaan keluarga, asal-usul/silsilah keluarga, serta peran orang tua." },
+      { id: "bab2", name: "Bab 2: Panca Indra & Kesehatan Tubuh", color: "rose", desc: "Fungsi lima panca indra, lapisan kulit, bagian mata, bagian lidah, fungsi rambut hidung, penyakit & cara merawat kulit." },
+      { id: "bab3", name: "Bab 3: Kebutuhan, Uang & Kegiatan Ekonomi", color: "emerald", desc: "Kebutuhan primer/sekunder/tersier, barter, produksi, bidang pekerjaan, pasar tradisional & modern, serta 3D keaslian uang." }
+    ];
+
+    const PRACTICE_QUESTIONS = [
+      // --- PILIHAN GANDA 1-15 ---
+      {
+        id: "ip_pg_1", number: 1, kisiNo: 1, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang anak pertama dalam keluarga.",
+        stimulus: "",
+        question: "Sebutan untuk anak pertama yang lahir dalam sebuah keluarga adalah anak ....",
+        options: ["bungsu", "sulung", "tunggal", "tengah"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Anak bungsu adalah sebutan untuk anak terakhir atau paling kecil.",
+          "Benar! Anak pertama dalam keluarga disebut anak sulung.",
+          "Salah. Anak tunggal adalah anak satu-satunya dalam keluarga.",
+          "Salah. Anak tengah adalah anak yang lahir di antara kakak dan adiknya."
+        ],
+        theory: "Dalam urutan kelahiran keluarga: anak pertama disebut <strong>anak sulung</strong>, anak terakhir disebut <strong>anak bungsu</strong>, dan jika hanya satu anak disebut <strong>anak tunggal</strong>."
+      },
+      {
+        id: "ip_pg_2", number: 2, kisiNo: 2, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang tugas anak di rumah.",
+        stimulus: "",
+        question: "Berikut ini yang merupakan salah satu contoh <strong>tugas anak di rumah</strong> adalah ....",
+        options: [
+          "mencari nafkah bekerja di kantor",
+          "belajar dengan rajin dan membantu merapikan tempat tidur",
+          "membayar tagihan listrik setiap bulan",
+          "membuat peraturan lalu lintas di jalan"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Mencari nafkah adalah tugas utama orang tua.",
+          "Benar! Tugas utama anak di rumah adalah belajar, menghormati orang tua, dan membantu pekerjaan rumah yang ringan.",
+          "Salah. Membayar tagihan rumah tangga adalah tanggung jawab orang tua.",
+          "Salah. Mengatur lalu lintas adalah tugas polisi."
+        ],
+        theory: "<strong>Tugas anak di rumah</strong> antara lain belajar dengan tekun, merapikan kamar/mainan sendiri, membantu orang tua sesuai kemampuan, dan mematuhi nasihat orang tua."
+      },
+      {
+        id: "ip_pg_3", number: 3, kisiNo: 3, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang aktifitas yang dilakukan secara terus menerus dalam keluarga.",
+        stimulus: "",
+        question: "Aktivitas baik yang dilakukan secara berulang-ulang dan terus-menerus dalam keluarga (misalnya berdoa bersama atau makan malam bersama) disebut ....",
+        options: ["kebiasaan keluarga", "perlombaan keluarga", "pekerjaan kantor", "hukuman rumah"],
+        correctIndex: 0,
+        optionAnalysis: [
+          "Benar! Aktivitas yang rutin dilakukan terus-menerus dalam keluarga disebut kebiasaan (atau tradisi) keluarga.",
+          "Salah. Perlombaan tidak dilakukan terus-menerus setiap hari.",
+          "Salah. Pekerjaan kantor dilakukan di tempat kerja.",
+          "Salah. Hukuman bukan aktivitas rutin keluarga."
+        ],
+        theory: "<strong>Kebiasaan keluarga</strong> adalah kegiatan yang dilakukan secara teratur dan terus-menerus oleh anggota keluarga sehingga menjadi ciri khas yang baik."
+      },
+      {
+        id: "ip_pg_4", number: 4, kisiNo: 4, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang sebutan silsilah dalam keluarga.",
+        stimulus: SVGS.silsilah,
+        question: "Bagan yang menunjukkan asal-usul serta hubungan keturunan antaranggota keluarga disebut ....",
+        options: ["jadwal pelajaran", "silsilah keluarga", "daftar belanja", "peta sekolah"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Jadwal pelajaran berisi daftar mata pelajaran sekolah.",
+          "Benar! Silsilah keluarga (sering digambarkan seperti pohon keluarga) menunjukkan asal-usul dan garis keturunan keluarga.",
+          "Salah. Daftar belanja berisi barang yang akan dibeli.",
+          "Salah. Peta sekolah menunjukkan denah ruangan di sekolah."
+        ],
+        theory: "<strong>Silsilah keluarga</strong> adalah bagan atau catatan yang menggambarkan asal-usul dan hubungan kekerabatan dari kakek-nenek, orang tua, hingga anak."
+      },
+      {
+        id: "ip_pg_5", number: 5, kisiNo: 5, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang peran orang tua.",
+        stimulus: "",
+        question: "Salah satu peran penting orang tua (ayah dan ibu) terhadap anak-anaknya di rumah adalah ....",
+        options: [
+          "membiarkan anak bermain sepanjang malam",
+          "merawat, mendidik, melindungi, dan memenuhi kebutuhan anak",
+          "menyuruh anak bekerja mencari nafkah",
+          "tidak peduli saat anak sakit"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Orang tua justru mengatur waktu istirahat anak.",
+          "Benar! Orang tua berperan merawat, mendidik, memberi kasih sayang, melindungi, dan memenuhi kebutuhan anak.",
+          "Salah. Mencari nafkah adalah tanggung jawab orang tua, bukan anak.",
+          "Salah. Saat anak sakit, orang tua wajib merawat dan mengobatinya."
+        ],
+        theory: "<strong>Peran orang tua</strong> meliputi mencari nafkah, mendidik anak dengan nilai yang baik, menjaga kesehatan dan keamanan, serta memberi kasih sayang."
+      },
+      {
+        id: "ip_pg_6", number: 6, kisiNo: 6, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi panca indra.",
+        stimulus: "",
+        question: "Panca indra manusia yang berfungsi untuk <strong>mendengar</strong> berbagai bunyi dan suara di sekitar kita adalah ....",
+        options: ["mata", "hidung", "telinga", "kulit"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Mata adalah indra penglihatan.",
+          "Salah. Hidung adalah indra penciuman/pembau.",
+          "Benar! Telinga adalah indra pendengaran untuk menangkap suara.",
+          "Salah. Kulit adalah indra peraba."
+        ],
+        theory: "<strong>Telinga</strong> merupakan alat indra pendengaran yang menangkap gelombang suara sehingga kita bisa mendengar musik, ucapan, dan bunyi lainnya."
+      },
+      {
+        id: "ip_pg_7", number: 7, kisiNo: 7, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi panca indra.",
+        stimulus: "",
+        question: "Saat makan buah jeruk, kita dapat merasakan rasa manis dan asam menggunakan indra pengecap, yaitu ....",
+        options: ["lidah", "kulit", "hidung", "telinga"],
+        correctIndex: 0,
+        optionAnalysis: [
+          "Benar! Lidah berfungsi sebagai indra pengecap untuk merasakan manis, asin, asam, dan pahit.",
+          "Salah. Kulit untuk meraba halus, kasar, panas, atau dingin.",
+          "Salah. Hidung untuk mencium aroma/bau.",
+          "Salah. Telinga untuk mendengar."
+        ],
+        theory: "<strong>Lidah</strong> adalah indra pengecap rasa (manis, asin, asam, pahit) sekaligus membantu kita mengunyah dan berbicara."
+      },
+      {
+        id: "ip_pg_8", number: 8, kisiNo: 8, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang sebutan lapisan pada kulit.",
+        stimulus: SVGS.kulit,
+        question: "Lapisan kulit paling luar yang terlihat oleh mata dan melindungi tubuh dari kuman disebut ....",
+        options: ["epidermis", "pupil", "papila", "kornea"],
+        correctIndex: 0,
+        optionAnalysis: [
+          "Benar! Epidermis adalah lapisan kulit paling luar (kulit ari).",
+          "Salah. Pupil adalah bagian dari mata.",
+          "Salah. Papila adalah bintil pengecap pada lidah.",
+          "Salah. Kornea adalah bagian depan mata."
+        ],
+        theory: "Kulit terdiri atas tiga lapisan utama: <strong>epidermis</strong> (lapisan terluar), <strong>dermis</strong> (lapisan tengah), dan <strong>hipodermis</strong> (lapisan lemak bawah)."
+      },
+      {
+        id: "ip_pg_9", number: 9, kisiNo: 9, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi dari bagian pada mata.",
+        stimulus: SVGS.mata,
+        question: "Bagian mata berupa bulatan hitam di tengah iris yang berfungsi <strong>mengatur banyaknya cahaya</strong> yang masuk ke mata adalah ....",
+        options: ["alis", "pupil", "bulu mata", "kelopak mata"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Alis berfungsi menahan keringat agar tidak masuk ke mata.",
+          "Benar! Pupil akan mengecil saat cahaya terang dan membesar saat cahaya redup untuk mengatur jumlah cahaya yang masuk.",
+          "Salah. Bulu mata berfungsi menyaring debu.",
+          "Salah. Kelopak mata berfungsi menutup dan melindungi bola mata."
+        ],
+        theory: "<strong>Pupil</strong> mengatur banyak sedikitnya cahaya yang masuk ke dalam mata, sedangkan <strong>iris</strong> memberi warna pada mata."
+      },
+      {
+        id: "ip_pg_10", number: 10, kisiNo: 10, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang sebutan bagian lidah.",
+        stimulus: "",
+        question: "Bintil-bintil kecil pada permukaan lidah yang berfungsi mengecap rasa makanan disebut ....",
+        options: ["epidermis", "papila", "retina", "silia"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Epidermis adalah lapisan luar kulit.",
+          "Benar! Papila adalah tonjolan atau bintil-bintil halus pada lidah yang berisi kuncup pengecap.",
+          "Salah. Retina adalah bagian dalam bola mata.",
+          "Salah. Silia adalah rambut halus di hidung atau saluran napas."
+        ],
+        theory: "Permukaan lidah tampak agak kasar karena memiliki bintil-bintil pengecap yang disebut <strong>papila</strong>."
+      },
+      {
+        id: "ip_pg_11", number: 11, kisiNo: 11, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang kebutuhan yang harus dipenuhi terlebih dahulu.",
+        stimulus: "",
+        question: "Kebutuhan pokok yang sangat penting dan <strong>harus dipenuhi terlebih dahulu</strong> agar manusia dapat bertahan hidup (seperti makanan, pakaian, dan rumah) disebut kebutuhan ....",
+        options: ["tersier", "sekunder", "primer", "mewah"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Kebutuhan tersier adalah kebutuhan barang mewah (seperti perhiasan atau mobil sport).",
+          "Salah. Kebutuhan sekunder adalah kebutuhan pelengkap setelah kebutuhan pokok terpenuhi.",
+          "Benar! Kebutuhan primer adalah kebutuhan pokok (sandang, pangan, papan) yang harus dipenuhi paling awal.",
+          "Salah. Barang mewah termasuk kebutuhan tersier."
+        ],
+        theory: "<strong>Kebutuhan primer</strong> (kebutuhan pokok) wajib dipenuhi lebih dahulu agar manusia dapat hidup layak, meliputi pangan (makanan), sandang (pakaian), dan papan (tempat tinggal)."
+      },
+      {
+        id: "ip_pg_12", number: 12, kisiNo: 12, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang manusia memenuhi kebutuhannya sebelum adanya uang.",
+        stimulus: "",
+        question: "Sebelum uang ditemukan, manusia memenuhi kebutuhannya dengan cara saling menukar barang dengan barang. Cara ini disebut ....",
+        options: ["kredit", "barter", "transfer", "diskon"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Kredit adalah pembelian dengan pembayaran dicicil menggunakan uang.",
+          "Benar! Barter adalah kegiatan tukar-menukar barang secara langsung tanpa menggunakan uang.",
+          "Salah. Transfer adalah pengiriman uang melalui bank.",
+          "Salah. Diskon adalah potongan harga."
+        ],
+        theory: "Pada zaman dahulu sebelum mengenal uang, manusia melakukan <strong>barter</strong> (tukar-menukar barang secara langsung)."
+      },
+      {
+        id: "ip_pg_13", number: 13, kisiNo: 13, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang membuat barang dalam ekonomi.",
+        stimulus: "",
+        question: "Kegiatan ekonomi yang bertujuan <strong>membuat atau menghasilkan barang</strong> (seperti petani menanam padi atau penjahit membuat baju) disebut ....",
+        options: ["konsumsi", "distribusi", "produksi", "transaksi"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Konsumsi adalah kegiatan memakai atau menghabiskan barang/jasa.",
+          "Salah. Distribusi adalah kegiatan menyalurkan barang dari pembuat ke pembeli.",
+          "Benar! Produksi adalah kegiatan menghasilkan barang atau jasa, dan pelakunya disebut produsen.",
+          "Salah. Transaksi adalah kesepakatan jual beli."
+        ],
+        theory: "Tiga kegiatan ekonomi utama: <strong>Produksi</strong> (membuat barang), <strong>Distribusi</strong> (menyalurkan barang), dan <strong>Konsumsi</strong> (menggunakan barang)."
+      },
+      {
+        id: "ip_pg_14", number: 14, kisiNo: 14, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang bidang dalam pekerjaan.",
+        stimulus: "",
+        question: "Pekerjaan seperti guru, dokter, dan sopir termasuk pekerjaan di bidang ....",
+        options: ["pertambangan", "jasa", "perkebunan", "kerajinan kayu"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Pertambangan menghasilkan barang tambang seperti batu bara.",
+          "Benar! Guru, dokter, dan sopir memberikan layanan/keahlian kepada masyarakat sehingga termasuk bidang jasa.",
+          "Salah. Perkebunan menghasilkan barang hasil kebun seperti teh atau kopi.",
+          "Salah. Kerajinan kayu menghasilkan barang mebel."
+        ],
+        theory: "Pekerjaan terbagi menjadi bidang <strong>penghasil barang</strong> (petani, nelayan, perajin) dan bidang <strong>jasa</strong> (guru, dokter, polisi, sopir)."
+      },
+      {
+        id: "ip_pg_15", number: 15, kisiNo: 15, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang yang bukan pekerjaan.",
+        stimulus: "",
+        question: "Di bawah ini yang <strong>bukan</strong> termasuk contoh pekerjaan adalah ....",
+        options: ["petani", "pedagang", "bermain layang-layang di lapangan", "arsitek"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Petani adalah pekerjaan menghasilkan bahan pangan.",
+          "Salah. Pedagang adalah pekerjaan menjual barang untuk memperoleh penghasilan.",
+          "Benar! Bermain layang-layang adalah kegiatan bermain/hobi, bukan pekerjaan untuk mencari nafkah.",
+          "Salah. Arsitek adalah pekerjaan merancang bangunan."
+        ],
+        theory: "<strong>Pekerjaan</strong> adalah kegiatan yang dilakukan secara sungguh-sungguh untuk menghasilkan barang/jasa dan memperoleh penghasilan."
+      },
+
+      // --- ISIAN 1-10 (Nomor 16-25) ---
+      {
+        id: "ip_is_1", number: 16, kisiNo: 1, type: "isian", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang peran orang tua dalam bertanggung jawab lebih dalam mencari nafkah.",
+        stimulus: "",
+        question: "Sebagai kepala keluarga, orang tua yang memiliki tanggung jawab lebih besar dalam mencari nafkah untuk keluarga adalah ....",
+        acceptableAnswers: ["ayah", "bapak", "papa", "abi"],
+        modelAnswer: "Ayah",
+        theory: "Dalam keluarga, <strong>ayah</strong> berperan sebagai kepala keluarga yang bertanggung jawab utama mencari nafkah, meski ibu juga dapat membantu bekerja."
+      },
+      {
+        id: "ip_is_2", number: 17, kisiNo: 2, type: "isian", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang asal usul keluarga.",
+        stimulus: "",
+        question: "Catatan atau bagan yang menjelaskan garis keturunan dan <strong>asal-usul keluarga</strong> disebut ....",
+        acceptableAnswers: ["silsilah", "silsilah keluarga", "pohon keluarga"],
+        modelAnswer: "silsilah keluarga",
+        theory: "<strong>Silsilah</strong> menjelaskan asal-usul atau garis keturunan sebuah keluarga dari generasi ke generasi."
+      },
+      {
+        id: "ip_is_3", number: 18, kisiNo: 3, type: "isian", chapter: "bab1",
+        indicator: "Murid dapat menujukkan tentang silsilah keluarga.",
+        stimulus: "",
+        question: "Dalam silsilah keluarga, orang tua dari ayah atau ibu kita disebut .... dan nenek.",
+        acceptableAnswers: ["kakek", "eyang"],
+        modelAnswer: "kakek",
+        theory: "Dalam silsilah keluarga: orang tua dari ayah/ibu adalah <strong>kakek</strong> dan <strong>nenek</strong>, sedangkan saudara laki-laki ayah/ibu disebut <strong>paman</strong>."
+      },
+      {
+        id: "ip_is_4", number: 19, kisiNo: 4, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang tukar menukar barang.",
+        stimulus: "",
+        question: "Kegiatan tukar-menukar barang dengan barang lain secara langsung tanpa menggunakan uang disebut ....",
+        acceptableAnswers: ["barter"],
+        modelAnswer: "barter",
+        theory: "<strong>Barter</strong> adalah sistem pertukaran barang secara langsung sebelum adanya uang."
+      },
+      {
+        id: "ip_is_5", number: 20, kisiNo: 5, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang panca indra.",
+        stimulus: "",
+        question: "Kata <em>panca</em> berarti lima. Jadi, alat indra yang dimiliki manusia berjumlah .... ($\\text{angka}$).",
+        acceptableAnswers: ["5", "lima"],
+        modelAnswer: "5 (lima)",
+        theory: "Manusia memiliki <strong>5 panca indra</strong>: mata (penglihat), telinga (pendengar), hidung (pembau), lidah (pengecap), dan kulit (peraba)."
+      },
+      {
+        id: "ip_is_6", number: 21, kisiNo: 6, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang ciri pasar tradisional.",
+        stimulus: "",
+        question: "Salah satu ciri khas pasar tradisional yang tidak ada di supermarket adalah adanya kegiatan .... antara penjual dan pembeli.",
+        acceptableAnswers: ["tawar-menawar", "tawar menawar", "menawar"],
+        modelAnswer: "tawar-menawar",
+        theory: "Di <strong>pasar tradisional</strong>, harga barang belum pasti sehingga pembeli dan penjual dapat melakukan <strong>tawar-menawar</strong>."
+      },
+      {
+        id: "ip_is_7", number: 22, kisiNo: 7, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang jenis pasar.",
+        stimulus: "",
+        question: "Berdasarkan cara transaksinya, pasar dibagi menjadi dua jenis, yaitu pasar tradisional dan pasar ....",
+        acceptableAnswers: ["modern", "pasar modern"],
+        modelAnswer: "modern",
+        theory: "Jenis pasar secara umum terbagi menjadi <strong>pasar tradisional</strong> (ada tawar-menawar) dan <strong>pasar modern</strong> (harga pas, seperti minimarket/supermarket)."
+      },
+      {
+        id: "ip_is_8", number: 23, kisiNo: 8, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang metode keaslian uang.",
+        stimulus: SVGS.uang3d,
+        question: "Metode yang digunakan Bank Indonesia untuk memeriksa keaslian uang kertas Rupiah dikenal dengan singkatan ....",
+        acceptableAnswers: ["3d", "3 d"],
+        modelAnswer: "3D",
+        theory: "Untuk mengenali keaslian uang Rupiah, kita menggunakan metode $\\text{3D}$: <strong>Dilihat, Diraba, Diterawang</strong>."
+      },
+      {
+        id: "ip_is_9", number: 24, kisiNo: 9, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang penyakit pada bagian kulit.",
+        stimulus: "",
+        question: "Sebutkan salah satu contoh penyakit yang menyerang bagian kulit akibat jamur atau kurang menjaga kebersihan (contoh: panu, kurap, atau ....): ....",
+        acceptableAnswers: ["panu", "kurap", "kudis", "eksim", "biang keringat", "jerawat", "gatal-gatal"],
+        modelAnswer: "panu / kurap / kudis / eksim",
+        theory: "Contoh penyakit kulit antara lain <strong>panu</strong>, <strong>kurap</strong>, <strong>kudis</strong>, eksim, dan biang keringat."
+      },
+      {
+        id: "ip_is_10", number: 25, kisiNo: 10, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi rambut pada bagian hidung.",
+        stimulus: "",
+        question: "Rambut-rambut halus yang terdapat di dalam lubang hidung berfungsi untuk .... debu dan kotoran yang masuk bersama udara.",
+        acceptableAnswers: ["menyaring", "menahan", "menangkal"],
+        modelAnswer: "menyaring",
+        theory: "<strong>Rambut hidung</strong> dan selaput lendir berfungsi <strong>menyaring</strong> debu serta kotoran agar udara yang masuk ke paru-paru tetap bersih."
+      },
+
+      // --- ESSAI 1-5 (Nomor 26-30) ---
+      {
+        id: "ip_es_1", number: 26, kisiNo: 1, type: "esai", chapter: "bab2",
+        indicator: "Murid dapat menuliskan tentang lima indra manusia.",
+        stimulus: "",
+        question: "Tuliskan <strong>lima panca indra manusia</strong> beserta fungsinya masing-masing!",
+        modelAnswer: "1. Mata: untuk melihat.\n2. Telinga: untuk mendengar.\n3. Hidung: untuk mencium bau/aroma.\n4. Lidah: untuk mengecap rasa.\n5. Kulit: untuk meraba permukaan benda.",
+        keyConcepts: [
+          "Menyebutkan 5 alat indra dengan lengkap (mata, telinga, hidung, lidah, kulit)",
+          "Menjelaskan fungsi mata (melihat) dan telinga (mendengar)",
+          "Menjelaskan fungsi hidung (membau), lidah (mengecap), dan kulit (meraba)"
+        ],
+        theory: "Lima panca indra manusia adalah <strong>mata</strong> (penglihat), <strong>telinga</strong> (pendengar), <strong>hidung</strong> (pembau), <strong>lidah</strong> (pengecap), dan <strong>kulit</strong> (peraba)."
+      },
+      {
+        id: "ip_es_2", number: 27, kisiNo: 2, type: "esai", chapter: "bab3",
+        indicator: "Murid dapat menuliskan kepanjangan dari 3D keaslian uang.",
+        stimulus: "",
+        question: "Tuliskan kepanjangan dari metode <strong>3D</strong> dalam memeriksa keaslian uang Rupiah!",
+        modelAnswer: "1. Dilihat (melihat warna uang dan benang pengaman)\n2. Diraba (meraba bagian uang yang terasa kasar)\n3. Diterawang (menerawang uang ke arah cahaya untuk melihat gambar pahlawan)",
+        keyConcepts: [
+          "Menyebutkan kata pertama: Dilihat",
+          "Menyebutkan kata kedua: Diraba",
+          "Menyebutkan kata ketiga: Diterawang"
+        ],
+        theory: "Kepanjangan metode $\\text{3D}$ keaslian uang adalah <strong>Dilihat, Diraba, Diterawang</strong>."
+      },
+      {
+        id: "ip_es_3", number: 28, kisiNo: 3, type: "esai", chapter: "bab3",
+        indicator: "Murid dapat menuliskan tentang 3 jenis kebutuhan manusia.",
+        stimulus: "",
+        question: "Tuliskan <strong>3 jenis kebutuhan manusia</strong> beserta masing-masing satu contohnya!",
+        modelAnswer: "1. Kebutuhan Primer (pokok): makanan, pakaian, rumah.\n2. Kebutuhan Sekunder (pelengkap): sepeda, televisi, lemari.\n3. Kebutuhan Tersier (mewah): perhiasan berlian, mobil mewah.",
+        keyConcepts: [
+          "Menyebutkan Kebutuhan Primer beserta contohnya (makanan/pakaian/rumah)",
+          "Menyebutkan Kebutuhan Sekunder beserta contohnya (sepeda/TV/buku/meja)",
+          "Menyebutkan Kebutuhan Tersier beserta contohnya (mobil mewah/perhiasan)"
+        ],
+        theory: "Berdasarkan tingkat kepentingannya, kebutuhan manusia dibagi 3: <strong>Primer</strong> (pokok), <strong>Sekunder</strong> (pelengkap), dan <strong>Tersier</strong> (mewah)."
+      },
+      {
+        id: "ip_es_4", number: 29, kisiNo: 4, type: "esai", chapter: "bab3",
+        indicator: "Murid dapat menuliskan tentang ciri pasar modern.",
+        stimulus: "",
+        question: "Tuliskan minimal <strong>3 ciri-ciri pasar modern</strong> (seperti supermarket atau minimarket)!",
+        modelAnswer: "1. Harga barang sudah tertera jelas (harga pas, tidak ada tawar-menawar).\n2. Ruangan bersih, rapi, dan ber-AC.\n3. Pembeli mengambil barang sendiri (swalayan) dan membayar di kasir.",
+        keyConcepts: [
+          "Menyebutkan harga sudah pas / tidak ada tawar-menawar",
+          "Menyebutkan tempat bersih, nyaman, rapi, atau ber-AC",
+          "Menyebutkan sistem swalayan (ambil sendiri) atau pembayaran di kasir / non-tunai"
+        ],
+        theory: "<strong>Pasar modern</strong> memiliki ciri: harga pas, tidak ada tawar-menawar, tempat bersih dan sejuk, serta pembeli melayani diri sendiri (swalayan)."
+      },
+      {
+        id: "ip_es_5", number: 30, kisiNo: 5, type: "esai", chapter: "bab2",
+        indicator: "Murid dapat menuliskan tentang cara merawat kulit.",
+        stimulus: "",
+        question: "Tuliskan minimal <strong>3 cara merawat kesehatan kulit</strong> agar terhindar dari penyakit kulit!",
+        modelAnswer: "1. Mandi secara teratur dua kali sehari menggunakan sabun.\n2. Mengeringkan badan dengan handuk yang bersih setelah mandi.\n3. Memakai pakaian yang bersih dan menyerap keringat serta banyak minum air putih.",
+        keyConcepts: [
+          "Mandi teratur menggunakan sabun",
+          "Menggunakan handuk dan pakaian yang bersih",
+          "Menjaga asupan air putih / makan buah dan sayur / memakai tabir surya atau pelembap"
+        ],
+        theory: "Kulit sehat dirawat dengan cara <strong>mandi teratur</strong> pakai sabun, memakai pakaian bersih, tidak berbagi handuk, serta cukup minum air putih."
+      }
+    ];
+
+    // =========================================================================
+    // 3. EXAM SIMULATION QUESTIONS (30 Fresh Variations, Same 30 Indicators)
+    // =========================================================================
+    const EXAM_QUESTIONS = [
+      {
+        id: "ie_pg_1", number: 1, kisiNo: 1, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang anak pertama dalam keluarga.",
+        stimulus: "",
+        question: "Rani memiliki dua orang adik laki-laki. Karena Rani lahir paling pertama, maka Rani disebut anak ....",
+        options: ["bungsu", "sulung", "tunggal", "angkat"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Bungsu untuk anak terakhir.",
+          "Benar! Anak yang lahir pertama disebut anak sulung.",
+          "Salah. Tunggal berarti tidak punya saudara kandung.",
+          "Salah. Tidak sesuai konteks."
+        ],
+        theory: "Anak pertama dalam keluarga disebut <strong>anak sulung</strong>."
+      },
+      {
+        id: "ie_pg_2", number: 2, kisiNo: 2, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang tugas anak di rumah.",
+        stimulus: "",
+        question: "Sikap yang menunjukkan pelaksanaan tugas anak di rumah setelah bangun tidur adalah ....",
+        options: [
+          "langsung menonton televisi hingga siang",
+          "merapikan selimut dan bantal di tempat tidur sendiri",
+          "membiarkan kamar berantakan",
+          "meminta ibu membereskan mainan"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Menonton TV tanpa merapikan kamar bukan sikap tanggung jawab.",
+          "Benar! Merapikan tempat tidur sendiri adalah contoh tugas anak di rumah.",
+          "Salah. Kamar harus dijaga kebersihannya.",
+          "Salah. Mainan sendiri sebaiknya dirapikan sendiri."
+        ],
+        theory: "Anak yang bertanggung jawab selalu melaksanakan tugasnya di rumah seperti merapikan kamar dan rajin belajar."
+      },
+      {
+        id: "ie_pg_3", number: 3, kisiNo: 3, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang aktifitas yang dilakukan secara terus menerus dalam keluarga.",
+        stimulus: "",
+        question: "Keluarga Pak Budi selalu berolahraga bersama setiap hari Minggu pagi. Kegiatan yang dilakukan terus-menerus itu merupakan contoh ....",
+        options: ["kebiasaan baik keluarga", "peristiwa langka", "tugas sekolah", "kegiatan ekonomi"],
+        correctIndex: 0,
+        optionAnalysis: [
+          "Benar! Kegiatan rutin yang dilakukan terus-menerus dalam keluarga disebut kebiasaan keluarga.",
+          "Salah. Dilakukan setiap Minggu pagi artinya rutin, bukan langka.",
+          "Salah. Dilakukan bersama keluarga di rumah/taman.",
+          "Salah. Olahraga bersama adalah aktivitas menjaga kesehatan."
+        ],
+        theory: "<strong>Kebiasaan keluarga</strong> adalah aktivitas rutin yang terus dilakukan secara berulang."
+      },
+      {
+        id: "ie_pg_4", number: 4, kisiNo: 4, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang sebutan silsilah dalam keluarga.",
+        stimulus: "",
+        question: "Untuk mengetahui siapa nama kakek, nenek, paman, dan sepupu kita, kita dapat melihat gambar bagan yang disebut ....",
+        options: ["denah rumah", "silsilah keluarga", "daftar piket", "kartu pelajar"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Denah rumah menunjukkan tata letak ruangan.",
+          "Benar! Silsilah keluarga memuat garis keturunan dan hubungan keluarga.",
+          "Salah. Daftar piket adalah jadwal kebersihan kelas.",
+          "Salah. Kartu pelajar adalah identitas siswa."
+        ],
+        theory: "<strong>Silsilah keluarga</strong> membantu kita mengenal seluruh anggota keluarga besar dan asal-usul keturunan."
+      },
+      {
+        id: "ie_pg_5", number: 5, kisiNo: 5, type: "pg", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang peran orang tua.",
+        stimulus: "",
+        question: "Ketika anak mengalami kesulitan mengerjakan PR di rumah, peran orang tua sebaiknya adalah ....",
+        options: [
+          "memarahi anak tanpa sebab",
+          "membimbing dan membantu menjelaskan dengan sabar",
+          "mengerjakan semua PR anak hingga selesai",
+          "menyuruh anak berhenti belajar"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Memarahi membuat anak takut.",
+          "Benar! Orang tua berperan mendidik dan membimbing anak belajar dengan sabar.",
+          "Salah. Anak harus tetap belajar mengerjakan sendiri dengan bimbingan.",
+          "Salah. Orang tua wajib mendukung pendidikan anak."
+        ],
+        theory: "Salah satu peran orang tua adalah <strong>mendidik dan membimbing</strong> anak dalam belajar."
+      },
+      {
+        id: "ie_pg_6", number: 6, kisiNo: 6, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi panca indra.",
+        stimulus: "",
+        question: "Budi mencium bau masakan ibu yang sangat harum dari dapur. Alat indra yang bekerja pada peristiwa tersebut adalah ....",
+        options: ["telinga", "mata", "hidung", "lidah"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Telinga untuk mendengar.",
+          "Salah. Mata untuk melihat.",
+          "Benar! Hidung adalah indra pembau/penciuman untuk mengenali aroma.",
+          "Salah. Lidah untuk mengecap rasa makanan di mulut."
+        ],
+        theory: "<strong>Hidung</strong> berfungsi sebagai indra penciuman (pembau) dan saluran pernapasan."
+      },
+      {
+        id: "ie_pg_7", number: 7, kisiNo: 7, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi panca indra.",
+        stimulus: "",
+        question: "Saat menyentuh permukaan batu yang kasar dan kapas yang lembut, kita menggunakan indra peraba yaitu ....",
+        options: ["kulit", "mata", "lidah", "hidung"],
+        correctIndex: 0,
+        optionAnalysis: [
+          "Benar! Kulit berfungsi sebagai indra peraba untuk merasakan tekstur, suhu, dan tekanan.",
+          "Salah. Mata untuk melihat warna/bentuk.",
+          "Salah. Lidah untuk mengecap rasa.",
+          "Salah. Hidung untuk mencium bau."
+        ],
+        theory: "<strong>Kulit</strong> adalah indra peraba yang peka terhadap sentuhan halus, kasar, panas, dan dingin."
+      },
+      {
+        id: "ie_pg_8", number: 8, kisiNo: 8, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang sebutan lapisan pada kulit.",
+        stimulus: "",
+        question: "Lapisan kulit bagian tengah yang terletak di bawah epidermis dan memiliki kelenjar keringat disebut ....",
+        options: ["kornea", "dermis", "papila", "iris"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Kornea adalah bagian mata.",
+          "Benar! Lapisan tengah kulit disebut dermis (kulit jangat).",
+          "Salah. Papila adalah bintil pada lidah.",
+          "Salah. Iris adalah bagian mata."
+        ],
+        theory: "Urutan lapisan kulit dari luar ke dalam: <strong>epidermis</strong>, <strong>dermis</strong>, dan <strong>hipodermis</strong>."
+      },
+      {
+        id: "ie_pg_9", number: 9, kisiNo: 9, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi dari bagian pada mata.",
+        stimulus: "",
+        question: "Bagian mata yang berfungsi <strong>melindungi mata dari tetesan keringat</strong> yang turun dari dahi adalah ....",
+        options: ["pupil", "alis mata", "lensa mata", "retina"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Pupil mengatur masuknya cahaya.",
+          "Benar! Alis mata menahan keringat dari dahi agar tidak masuk ke bola mata.",
+          "Salah. Lensa mata memfokuskan cahaya.",
+          "Salah. Retina menangkap bayangan benda."
+        ],
+        theory: "Bagian pelindung mata meliputi <strong>alis</strong> (tahan keringat), <strong>kelopak mata</strong> (menutup mata), dan <strong>bulu mata</strong> (menyaring debu)."
+      },
+      {
+        id: "ie_pg_10", number: 10, kisiNo: 10, type: "pg", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang sebutan bagian lidah.",
+        stimulus: "",
+        question: "Bagian lidah yang berupa tonjolan-tonjolan kecil tempat berkumpulnya saraf pengecap rasa disebut ....",
+        options: ["epidermis", "papila", "pupil", "dermis"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Epidermis lapisan kulit.",
+          "Benar! Papila adalah bintil pengecap pada permukaan lidah.",
+          "Salah. Pupil adalah bagian mata.",
+          "Salah. Dermis adalah lapisan kulit."
+        ],
+        theory: "<strong>Papila</strong> adalah bintil-bintil halus pada lidah untuk mengecap rasa."
+      },
+      {
+        id: "ie_pg_11", number: 11, kisiNo: 11, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang kebutuhan yang harus dipenuhi terlebih dahulu.",
+        stimulus: "",
+        question: "Di antara pilihan berikut, manakah yang termasuk <strong>kebutuhan primer</strong> yang harus dipenuhi lebih dahulu?",
+        options: [
+          "konsol permainan video",
+          "makanan bergizi dan air minum",
+          "jam tangan emas",
+          "sepeda balap mahal"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Konsol game termasuk kebutuhan sekunder/tersier.",
+          "Benar! Makanan dan air minum adalah kebutuhan primer (pangan) yang wajib dipenuhi agar tetap hidup.",
+          "Salah. Jam tangan emas adalah kebutuhan tersier.",
+          "Salah. Sepeda balap mahal adalah kebutuhan tersier."
+        ],
+        theory: "<strong>Kebutuhan primer</strong> adalah kebutuhan utama (makanan, minuman, pakaian, tempat tinggal)."
+      },
+      {
+        id: "ie_pg_12", number: 12, kisiNo: 12, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang manusia memenuhi kebutuhannya sebelum adanya uang.",
+        stimulus: "",
+        question: "Pak Tani menukar sekarung beras miliknya dengan dua ekor ayam milik Pak Peternak karena belum ada uang. Kegiatan ini disebut ....",
+        options: ["barter", "menabung", "sedekah", "pinjaman"],
+        correctIndex: 0,
+        optionAnalysis: [
+          "Benar! Tukar-menukar barang dengan barang disebut barter.",
+          "Salah. Menabung berarti menyimpan uang.",
+          "Salah. Sedekah berarti memberi secara sukarela tanpa imbalan.",
+          "Salah. Pinjaman berarti berutang."
+        ],
+        theory: "<strong>Barter</strong> adalah cara memenuhi kebutuhan sebelum uang ditemukan."
+      },
+      {
+        id: "ie_pg_13", number: 13, kisiNo: 13, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang membuat barang dalam ekonomi.",
+        stimulus: "",
+        question: "Ibu Sinta membuat kue bolu untuk dijual kepada tetangga. Kegiatan membuat barang yang dilakukan Ibu Sinta disebut ....",
+        options: ["konsumsi", "produksi", "distribusi", "impor"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Konsumsi berarti memakan/memakai kue.",
+          "Benar! Membuat kue adalah kegiatan produksi (menghasilkan barang).",
+          "Salah. Distribusi adalah mengantar/menyalurkan kue.",
+          "Salah. Impor adalah mendatangkan barang dari luar negeri."
+        ],
+        theory: "<strong>Produksi</strong> adalah kegiatan menghasilkan atau membuat barang/jasa."
+      },
+      {
+        id: "ie_pg_14", number: 14, kisiNo: 14, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang bidang dalam pekerjaan.",
+        stimulus: "",
+        question: "Petani padi, peternak sapi, dan nelayan adalah pekerjaan yang bergerak di bidang ....",
+        options: ["penghasil barang pangan", "jasa transportasi", "perbankan", "hiburan"],
+        correctIndex: 0,
+        optionAnalysis: [
+          "Benar! Petani, peternak, dan nelayan menghasilkan barang berupa bahan pangan.",
+          "Salah. Jasa transportasi contohnya sopir atau pilot.",
+          "Salah. Perbankan contohnya pegawai bank.",
+          "Salah. Hiburan contohnya penyanyi atau aktor."
+        ],
+        theory: "Pekerjaan bidang <strong>penghasil barang</strong> memproduksi benda nyata yang bisa digunakan atau dimakan."
+      },
+      {
+        id: "ie_pg_15", number: 15, kisiNo: 15, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang yang bukan pekerjaan.",
+        stimulus: "",
+        question: "Manakah aktivitas berikut yang <strong>bukan</strong> merupakan pekerjaan?",
+        options: ["dokter gigi", "polisi lalu lintas", "tidur siang di kamar", "penjahit baju"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Dokter gigi adalah pekerjaan bidang jasa kesehatan.",
+          "Salah. Polisi adalah pekerjaan bidang jasa keamanan.",
+          "Benar! Tidur siang adalah istirahat, bukan pekerjaan.",
+          "Salah. Penjahit adalah pekerjaan bidang jasa/produksi pakaian."
+        ],
+        theory: "Pekerjaan menghasilkan barang/jasa dan nafkah, berbeda dengan waktu istirahat atau bermain."
+      },
+
+      // --- ISIAN 1-10 ---
+      {
+        id: "ie_is_1", number: 16, kisiNo: 1, type: "isian", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang peran orang tua dalam bertanggung jawab lebih dalam mencari nafkah.",
+        stimulus: "",
+        question: "Orang tua yang memiliki tanggung jawab utama sebagai pencari nafkah dan kepala keluarga adalah ....",
+        acceptableAnswers: ["ayah", "bapak", "papa"],
+        modelAnswer: "Ayah",
+        theory: "<strong>Ayah</strong> adalah kepala keluarga yang bertanggung jawab utama mencari nafkah."
+      },
+      {
+        id: "ie_is_2", number: 17, kisiNo: 2, type: "isian", chapter: "bab1",
+        indicator: "Murid dapat menunjukkan tentang asal usul keluarga.",
+        stimulus: "",
+        question: "Untuk melacak <strong>asal-usul keluarga</strong> dari kakek-nenek hingga cucu, kita membuat bagan ....",
+        acceptableAnswers: ["silsilah", "silsilah keluarga", "pohon keluarga"],
+        modelAnswer: "silsilah keluarga",
+        theory: "<strong>Silsilah keluarga</strong> menunjukkan asal-usul keturunan dalam keluarga."
+      },
+      {
+        id: "ie_is_3", number: 18, kisiNo: 3, type: "isian", chapter: "bab1",
+        indicator: "Murid dapat menujukkan tentang silsilah keluarga.",
+        stimulus: "",
+        question: "Dalam silsilah keluarga, saudara perempuan dari ayah atau ibu kita dipanggil ....",
+        acceptableAnswers: ["bibi", "tante", "bude", "bulek"],
+        modelAnswer: "bibi / tante",
+        theory: "Saudara perempuan ayah/ibu disebut <strong>bibi</strong> (atau tante), sedangkan saudara laki-lakinya disebut <strong>paman</strong>."
+      },
+      {
+        id: "ie_is_4", number: 19, kisiNo: 4, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang tukar menukar barang.",
+        stimulus: "",
+        question: "Sistem tukar-menukar barang secara langsung tanpa memakai uang disebut ....",
+        acceptableAnswers: ["barter"],
+        modelAnswer: "barter",
+        theory: "<strong>Barter</strong> adalah transaksi tukar-menukar barang secara langsung."
+      },
+      {
+        id: "ie_is_5", number: 20, kisiNo: 5, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang panca indra.",
+        stimulus: "",
+        question: "Alat indra pada manusia yang jumlahnya ada lima disebut .... indra.",
+        acceptableAnswers: ["panca"],
+        modelAnswer: "panca",
+        theory: "<strong>Panca indra</strong> berarti lima alat indra pada tubuh manusia."
+      },
+      {
+        id: "ie_is_6", number: 21, kisiNo: 6, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang ciri pasar tradisional.",
+        stimulus: "",
+        question: "Pembeli dapat menawar harga sayuran langsung kepada pedagang. Hal ini merupakan ciri khas dari pasar ....",
+        acceptableAnswers: ["tradisional", "pasar tradisional"],
+        modelAnswer: "tradisional",
+        theory: "Ciri utama <strong>pasar tradisional</strong> adalah adanya proses tawar-menawar langsung."
+      },
+      {
+        id: "ie_is_7", number: 22, kisiNo: 7, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang jenis pasar.",
+        stimulus: "",
+        question: "Supermarket, mal, dan minimarket termasuk ke dalam jenis pasar ....",
+        acceptableAnswers: ["modern", "pasar modern"],
+        modelAnswer: "modern",
+        theory: "Supermarket dan minimarket adalah contoh <strong>pasar modern</strong>."
+      },
+      {
+        id: "ie_is_8", number: 23, kisiNo: 8, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat menunjukkan tentang metode keaslian uang.",
+        stimulus: "",
+        question: "Untuk memastikan uang kertas yang kita terima asli atau palsu, kita memeriksanya dengan cara .... (singkatan 2 karakter).",
+        acceptableAnswers: ["3d", "3 d"],
+        modelAnswer: "3D",
+        theory: "Metode $\\text{3D}$ (Dilihat, Diraba, Diterawang) digunakan untuk mengecek keaslian uang Rupiah."
+      },
+      {
+        id: "ie_is_9", number: 24, kisiNo: 9, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang penyakit pada bagian kulit.",
+        stimulus: "",
+        question: "Bercak putih gatal pada kulit akibat jamur yang sering muncul jika jarang mandi disebut penyakit ....",
+        acceptableAnswers: ["panu", "kadas", "kurap"],
+        modelAnswer: "panu",
+        theory: "<strong>Panu</strong> adalah penyakit kulit akibat infeksi jamur yang menimbulkan bercak putih dan rasa gatal."
+      },
+      {
+        id: "ie_is_10", number: 25, kisiNo: 10, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat menunjukkan tentang fungsi rambut pada bagian hidung.",
+        stimulus: "",
+        question: "Rambut halus di dalam hidung sangat berguna untuk .... udara dari debu sebelum masuk ke paru-paru.",
+        acceptableAnswers: ["menyaring", "membersihkan"],
+        modelAnswer: "menyaring",
+        theory: "Rambut hidung bertugas <strong>menyaring</strong> debu dan kotoran dari udara pernapasan."
+      },
+
+      // --- ESSAI 1-5 ---
+      {
+        id: "ie_es_1", number: 26, kisiNo: 1, type: "esai", chapter: "bab2",
+        indicator: "Murid dapat menuliskan tentang lima indra manusia.",
+        stimulus: "",
+        question: "Sebutkan <strong>lima panca indra manusia</strong> dan jelaskan kegunaannya masing-masing!",
+        modelAnswer: "1. Mata untuk melihat.\n2. Telinga untuk mendengar.\n3. Hidung untuk membau/mencium.\n4. Lidah untuk mengecap rasa.\n5. Kulit untuk meraba.",
+        keyConcepts: [
+          "Menyebutkan ke-5 alat indra (mata, telinga, hidung, lidah, kulit)",
+          "Menjelaskan fungsi mata dan telinga",
+          "Menjelaskan fungsi hidung, lidah, dan kulit"
+        ],
+        theory: "Panca indra terdiri dari mata, telinga, hidung, lidah, dan kulit."
+      },
+      {
+        id: "ie_es_2", number: 27, kisiNo: 2, type: "esai", chapter: "bab3",
+        indicator: "Murid dapat menuliskan kepanjangan dari 3D keaslian uang.",
+        stimulus: "",
+        question: "Apa kepanjangan dari <strong>3D</strong> saat memeriksa keaslian uang? Jelaskan singkat!",
+        modelAnswer: "Dilihat (cek warna & benang pengaman), Diraba (terasa kasar pada angka & gambar), dan Diterawang (terlihat tanda air gambar pahlawan).",
+        keyConcepts: [
+          "Menuliskan Dilihat",
+          "Menuliskan Diraba",
+          "Menuliskan Diterawang"
+        ],
+        theory: "3D berarti <strong>Dilihat, Diraba, Diterawang</strong>."
+      },
+      {
+        id: "ie_es_3", number: 28, kisiNo: 3, type: "esai", chapter: "bab3",
+        indicator: "Murid dapat menuliskan tentang 3 jenis kebutuhan manusia.",
+        stimulus: "",
+        question: "Jelaskan <strong>3 jenis kebutuhan manusia</strong> beserta contoh masing-masing!",
+        modelAnswer: "1. Primer (pokok): makanan, pakaian, rumah.\n2. Sekunder (pelengkap): televisi, sepeda, meja belajar.\n3. Tersier (mewah): mobil mewah, perhiasan.",
+        keyConcepts: [
+          "Menjelaskan kebutuhan primer dan contohnya",
+          "Menjelaskan kebutuhan sekunder dan contohnya",
+          "Menjelaskan kebutuhan tersier dan contohnya"
+        ],
+        theory: "Kebutuhan manusia terdiri atas primer, sekunder, dan tersier."
+      },
+      {
+        id: "ie_es_4", number: 29, kisiNo: 4, type: "esai", chapter: "bab3",
+        indicator: "Murid dapat menuliskan tentang ciri pasar modern.",
+        stimulus: "",
+        question: "Sebutkan <strong>3 ciri pasar modern</strong> yang membedakannya dengan pasar tradisional!",
+        modelAnswer: "1. Tidak ada tawar-menawar (harga sudah pas).\n2. Tempatnya bersih, rapi, dan ber-AC.\n3. Pembeli mengambil barang sendiri (swalayan) lalu membayar di kasir.",
+        keyConcepts: [
+          "Harga pas / tidak ada tawar-menawar",
+          "Tempat bersih, rapi, dan nyaman/ber-AC",
+          "Sistem swalayan atau membayar di kasir"
+        ],
+        theory: "Pasar modern memiliki harga pasti, ruangan bersih ber-AC, dan sistem swalayan."
+      },
+      {
+        id: "ie_es_5", number: 30, kisiNo: 5, type: "esai", chapter: "bab2",
+        indicator: "Murid dapat menuliskan tentang cara merawat kulit.",
+        stimulus: "",
+        question: "Bagaimana <strong>3 cara merawat kesehatan kulit</strong> kita sehari-hari?",
+        modelAnswer: "1. Mandi dua kali sehari memakai sabun.\n2. Memakai pakaian dan handuk yang bersih.\n3. Minum air putih yang cukup dan makan buah serta sayur.",
+        keyConcepts: [
+          "Mandi teratur pakai sabun",
+          "Menggunakan handuk dan baju bersih",
+          "Minum air putih cukup / makan makanan bergizi / memakai pelembap"
+        ],
+        theory: "Merawat kulit dilakukan dengan mandi teratur, menjaga kebersihan pakaian/handuk, dan minum air putih."
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "ipas_kls3_sas_quiz_v1";
+    const API_KEY_STORAGE = "bi_kls3_gemini_apikey"; // shared across subjects so user doesn't re-enter!
+
+    let state = {
+      view: "home",
+      practiceFilterChapter: "all",
+      practiceFilterType: "all",
+      practiceCurrentIndex: 0,
+      practiceAnswers: {},
+      examStarted: false,
+      examSubmitted: false,
+      examCurrentIndex: 0,
+      examSecondsLeft: 3600,
+      examAnswers: {},
+      tutorOpen: false,
+      tutorChats: {}
+    };
+
+    let examInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, tutorOpen: false };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          view: state.view,
+          practiceFilterChapter: state.practiceFilterChapter,
+          practiceFilterType: state.practiceFilterType,
+          practiceCurrentIndex: state.practiceCurrentIndex,
+          practiceAnswers: state.practiceAnswers,
+          examStarted: state.examStarted,
+          examSubmitted: state.examSubmitted,
+          examCurrentIndex: state.examCurrentIndex,
+          examSecondsLeft: state.examSecondsLeft,
+          examAnswers: state.examAnswers,
+          tutorChats: state.tutorChats
+        }));
+      } catch (e) {}
+    }
+
+    function getApiKey() {
+      try { return localStorage.getItem(API_KEY_STORAGE) || ""; } catch (e) { return ""; }
+    }
+
+    function setApiKey(key) {
+      try {
+        if (key) localStorage.setItem(API_KEY_STORAGE, key.trim());
+        else localStorage.removeItem(API_KEY_STORAGE);
+      } catch (e) {}
+      updateApiDot();
+    }
+
+    function updateApiDot() {
+      const dot = document.getElementById("apiStatusDot");
+      if (!dot) return;
+      if (getApiKey()) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        dot.title = "Gemini API Key Aktif";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-slate-300";
+        dot.title = "Mode Offline / Self-Assessment";
+      }
+    }
+
+    // =========================================================================
+    // 5. UTILITIES
+    // =========================================================================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colors = {
+        info: "bg-slate-800 text-white",
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        warning: "bg-amber-500 text-white"
+      };
+      el.className = `pointer-events-auto px-3.5 py-2 rounded-xl shadow-lg text-xs font-semibold ${colors[type] || colors.info} animate-fade`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    function runKatex(rootEl) {
+      if (typeof renderMathInElement === "function" && rootEl) {
+        try {
+          renderMathInElement(rootEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?"']/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function checkIsianCorrect(q, userVal) {
+      const norm = normalizeText(userVal);
+      if (!norm) return false;
+      return q.acceptableAnswers.some(ans => normalizeText(ans) === norm);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Kode HTML berhasil disalin ke clipboard!", "success");
+      } catch (e) {
+        showToast("Gagal menyalin otomatis. Gunakan tombol Unduh.", "error");
+      }
+      ta.remove();
+    }
+
+    function handleCopyHtml() {
+      const htmlContent = PRISTINE_HTML || ("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(htmlContent)
+          .then(() => showToast("Kode index.html mandiri berhasil disalin!", "success"))
+          .catch(() => copyTextFallback(htmlContent));
+      } else {
+        copyTextFallback(htmlContent);
+      }
+    }
+
+    function handleDownloadHtml() {
+      const htmlContent = PRISTINE_HTML || ("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("File index.html berhasil diunduh!", "success");
+    }
+
+    // =========================================================================
+    // 6. GEMINI API INTEGRATION
+    // =========================================================================
+    async function callGemini(promptText, expectJson = false) {
+      const apiKey = getApiKey();
+      if (!apiKey) throw new Error("NO_API_KEY");
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: expectJson ? { responseMimeType: "application/json", temperature: 0.3 } : { temperature: 0.5 }
+      };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      if (expectJson) {
+        const cleaned = text.replace(/```json|```/g, "").trim();
+        return JSON.parse(cleaned);
+      }
+      return text;
+    }
+
+    async function evaluateEssayWithAI(q, userAnswer) {
+      const prompt = `Kamu adalah guru IPAS SD Kelas 3 yang ramah, objektif, dan mendidik.
+Evaluasi jawaban esai siswa secara SEMANTIK (berdasarkan makna dan esensi konsep kunci, bukan pencocokan kata persis; jawaban parafrase yang benar tetap mendapat nilai penuh).
+
+Pertanyaan: ${q.question.replace(/<[^>]+>/g, "")}
+Indikator Kisi-kisi: ${q.indicator}
+Jawaban Model Referensi: ${q.modelAnswer}
+Rubrik Konsep Kunci (Wajib dicek):
+${q.keyConcepts.map((c, i) => `${i + 1}. ${c}`).join("\n")}
+
+Jawaban Siswa: "${userAnswer}"
+
+Kembalikan HANYA JSON valid dengan struktur persis berikut:
+{
+  "score": <angka bulat 0 sampai 100>,
+  "correctPoints": ["poin yang sudah tepat dari jawaban siswa"],
+  "missingPoints": ["konsep penting yang masih terlewat atau kurang akurat"],
+  "feedback": "feedback konstruktif yang menyemangati siswa kelas 3 SD beserta contoh jawaban ideal singkat"
+}`;
+      return await callGemini(prompt, true);
+    }
+
+    // =========================================================================
+    // 7. RENDERING LOGIC
+    // =========================================================================
+    function updateNavButtons() {
+      const activeCls = "bg-white text-emerald-700 shadow-xs";
+      const inactiveCls = "text-slate-600 hover:text-slate-900";
+      const map = [
+        ["navHomeBtn", "home"],
+        ["navPracticeBtn", "practice"],
+        ["navExamBtn", "exam"],
+        ["navHomeBtnMobile", "home"],
+        ["navPracticeBtnMobile", "practice"],
+        ["navExamBtnMobile", "exam"]
+      ];
+      map.forEach(([id, target]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isActive = state.view === target;
+        if (id.includes("Mobile")) {
+          el.className = `flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all ${isActive ? "bg-emerald-600 text-white shadow-xs" : "text-slate-600"}`;
+        } else {
+          el.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${isActive ? activeCls : inactiveCls}`;
+        }
+      });
+
+      const timerBadge = document.getElementById("examTimerBadge");
+      if (state.view === "exam" && state.examStarted && !state.examSubmitted) {
+        timerBadge.classList.remove("hidden");
+        timerBadge.classList.add("inline-flex");
+        document.getElementById("examTimerText").textContent = formatTime(state.examSecondsLeft);
+      } else {
+        timerBadge.classList.add("hidden");
+        timerBadge.classList.remove("inline-flex");
+      }
+    }
+
+    function getFilteredPracticeQuestions() {
+      return PRACTICE_QUESTIONS.filter(q => {
+        const matchChap = state.practiceFilterChapter === "all" || q.chapter === state.practiceFilterChapter;
+        const matchType = state.practiceFilterType === "all" || q.type === state.practiceFilterType;
+        return matchChap && matchType;
+      });
+    }
+
+    function render() {
+      updateNavButtons();
+      updateApiDot();
+      const app = document.getElementById("app");
+      if (state.view === "home") renderHome(app);
+      else if (state.view === "practice") renderPractice(app);
+      else if (state.view === "exam") renderExam(app);
+      runKatex(app);
+    }
+
+    function renderHome(app) {
+      const totalPractice = PRACTICE_QUESTIONS.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      PRACTICE_QUESTIONS.forEach(q => {
+        const ans = state.practiceAnswers[q.id];
+        if (ans && ans.checked) {
+          answeredCount++;
+          if (q.type === "pg" && ans.isCorrect) correctCount++;
+          else if (q.type === "isian" && ans.isCorrect) correctCount++;
+          else if (q.type === "esai" && ((ans.aiEval && ans.aiEval.score >= 70) || (ans.selfChecked && ans.selfChecked.length >= Math.ceil(q.keyConcepts.length * 0.6)))) correctCount++;
+        }
+      });
+
+      app.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold">
+                <span>🔬</span> Kisi-Kisi ASAS Ganjil IPAS Kelas III/1 • TA 2026/2027
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Latihan &amp; Simulasi IPAS Kelas 3 SD</h2>
+              <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+                30 indikator soal lengkap (15 Pilihan Ganda, 10 Isian, 5 Esai) mencakup Keluarga, Panca Indra &amp; Kesehatan Kulit, hingga Kebutuhan Manusia &amp; Kegiatan Ekonomi.
+              </p>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+              <button id="startPracticeHeroBtn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                Mulai Latihan →
+              </button>
+              <button id="startExamHeroBtn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                ⏱ Simulasi Ujian
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Total Indikator</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">30 Soal</div>
+              <div class="text-[11px] text-slate-500">15 PG • 10 Isian • 5 Esai</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Progres Latihan</div>
+              <div class="text-xl font-extrabold text-emerald-600 mt-0.5">${answeredCount} / ${totalPractice}</div>
+              <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                <div class="bg-emerald-600 h-full rounded-full" style="width:${Math.round((answeredCount / totalPractice) * 100)}%"></div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Jawaban Tepat</div>
+              <div class="text-xl font-extrabold text-teal-600 mt-0.5">${correctCount} Soal</div>
+              <div class="text-[11px] text-slate-500">${answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0}% akurasi latihan</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Status Penilai AI</div>
+              <div class="text-sm font-bold mt-1 ${getApiKey() ? "text-emerald-600" : "text-amber-600"}">
+                ${getApiKey() ? "✓ Gemini API Aktif" : "Mode Self-Assessment"}
+              </div>
+              <button id="homeConfigApiBtn" class="text-[11px] text-emerald-600 hover:underline font-semibold mt-0.5">Atur API Key (⚙️)</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Pemetaan Materi per Bab (Sesuai Kisi-Kisi IPAS)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              ${CHAPTERS.map(ch => {
+                const chQs = PRACTICE_QUESTIONS.filter(q => q.chapter === ch.id);
+                const chDone = chQs.filter(q => state.practiceAnswers[q.id]?.checked).length;
+                const badgeColors = {
+                  amber: "bg-amber-100 text-amber-800 border-amber-200",
+                  rose: "bg-rose-100 text-rose-800 border-rose-200",
+                  emerald: "bg-emerald-100 text-emerald-800 border-emerald-200"
+                };
+                return `
+                  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between gap-3 hover:border-emerald-300 transition-colors">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeColors[ch.color]}">${chQs.length} Soal</span>
+                        <span class="text-xs font-semibold text-slate-500">${chDone}/${chQs.length} selesai</span>
+                      </div>
+                      <h4 class="text-sm sm:text-base font-bold text-slate-900">${ch.name}</h4>
+                      <p class="text-xs text-slate-600 leading-relaxed">${ch.desc}</p>
+                    </div>
+                    <button data-goto-chapter="${ch.id}" class="goto-chapter-btn w-full py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 text-emerald-700 border border-slate-200 hover:border-emerald-200 text-xs font-bold transition-colors">
+                      Latihan ${ch.name.split(":")[0]} →
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("startPracticeHeroBtn").addEventListener("click", () => { state.view = "practice"; saveState(); render(); });
+      document.getElementById("startExamHeroBtn").addEventListener("click", () => { state.view = "exam"; saveState(); render(); });
+      document.getElementById("homeConfigApiBtn").addEventListener("click", openSettingsModal);
+      document.querySelectorAll(".goto-chapter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.practiceFilterChapter = btn.dataset.gotoChapter;
+          state.practiceFilterType = "all";
+          state.practiceCurrentIndex = 0;
+          state.view = "practice";
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function renderPractice(app) {
+      const list = getFilteredPracticeQuestions();
+      if (state.practiceCurrentIndex >= list.length) state.practiceCurrentIndex = 0;
+      const q = list[state.practiceCurrentIndex];
+
+      app.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start animate-fade">
+          <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs space-y-3 lg:sticky lg:top-20">
+            <div class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Bab</label>
+                <select id="filterChapterSel" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 font-medium">
+                  <option value="all" ${state.practiceFilterChapter === "all" ? "selected" : ""}>Semua Bab (30 Soal)</option>
+                  ${CHAPTERS.map(c => `<option value="${c.id}" ${state.practiceFilterChapter === c.id ? "selected" : ""}>${c.name.split(":")[0]}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Soal</label>
+                <select id="filterTypeSel" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 font-medium">
+                  <option value="all" ${state.practiceFilterType === "all" ? "selected" : ""}>Semua Jenis</option>
+                  <option value="pg" ${state.practiceFilterType === "pg" ? "selected" : ""}>Pilihan Ganda (15)</option>
+                  <option value="isian" ${state.practiceFilterType === "isian" ? "selected" : ""}>Isian Singkat (10)</option>
+                  <option value="esai" ${state.practiceFilterType === "esai" ? "selected" : ""}>Esai (5)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
+                <span>Navigasi Nomor (${list.length})</span>
+                <span>Hijau = Benar</span>
+              </div>
+              <div class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5">
+                ${list.map((item, idx) => {
+                  const ans = state.practiceAnswers[item.id];
+                  let cls = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200";
+                  if (ans && ans.checked) {
+                    if (item.type === "esai") cls = "bg-teal-100 text-teal-800 border-teal-300";
+                    else cls = ans.isCorrect ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-rose-100 text-rose-800 border-rose-300";
+                  }
+                  if (idx === state.practiceCurrentIndex) cls += " ring-2 ring-emerald-600 font-extrabold";
+                  return `<button data-p-idx="${idx}" class="p-nav-btn h-8 rounded-lg border text-xs font-semibold transition-all ${cls}">${item.number}</button>`;
+                }).join("")}
+              </div>
+            </div>
+          </aside>
+
+          <section class="lg:col-span-8 xl:col-span-9 space-y-3">
+            ${q ? renderQuestionCard(q, state.practiceAnswers[q.id] || {}, false, state.practiceCurrentIndex, list.length) : `<div class="p-8 bg-white rounded-2xl text-center text-sm text-slate-500">Tidak ada soal pada filter ini.</div>`}
+          </section>
+        </div>
+      `;
+
+      document.getElementById("filterChapterSel").addEventListener("change", (e) => {
+        state.practiceFilterChapter = e.target.value;
+        state.practiceCurrentIndex = 0;
+        saveState();
+        render();
+      });
+      document.getElementById("filterTypeSel").addEventListener("change", (e) => {
+        state.practiceFilterType = e.target.value;
+        state.practiceCurrentIndex = 0;
+        saveState();
+        render();
+      });
+      document.querySelectorAll(".p-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.practiceCurrentIndex = Number(btn.dataset.pIdx);
+          saveState();
+          render();
+        });
+      });
+
+      if (q) attachQuestionListeners(q, false, list.length);
+    }
+
+    function renderExam(app) {
+      if (!state.examStarted) {
+        app.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 text-center animate-fade mt-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mx-auto">⏱</div>
+            <h2 class="text-xl font-extrabold text-slate-900">Mode Simulasi Ujian IPAS (60 Menit)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Anda akan mengerjakan <strong>30 soal variasi baru</strong> (15 PG, 10 Isian, 5 Esai) sesuai kisi-kisi ASAS Ganjil IPAS Kelas 3. Selama ujian, pembahasan disembunyikan dan seluruh jawaban esai dinilai di halaman hasil akhir.
+            </p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button id="startExamNowBtn" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors">
+                Mulai Ujian Sekarang
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById("startExamNowBtn").addEventListener("click", () => {
+          state.examStarted = true;
+          state.examSubmitted = false;
+          state.examSecondsLeft = 3600;
+          state.examCurrentIndex = 0;
+          state.examAnswers = {};
+          saveState();
+          startExamTimer();
+          render();
+        });
+        return;
+      }
+
+      if (state.examSubmitted) {
+        renderExamResults(app);
+        return;
+      }
+
+      const q = EXAM_QUESTIONS[state.examCurrentIndex] || EXAM_QUESTIONS[0];
+      const answeredCount = EXAM_QUESTIONS.filter(item => {
+        const a = state.examAnswers[item.id];
+        return a && a.value !== undefined && String(a.value).trim() !== "";
+      }).length;
+
+      app.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start animate-fade">
+          <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs space-y-3 lg:sticky lg:top-20">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">Progres Ujian</span>
+              <span class="text-xs font-bold text-emerald-600">${answeredCount}/30 terjawab</span>
+            </div>
+            <div class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5">
+              ${EXAM_QUESTIONS.map((item, idx) => {
+                const a = state.examAnswers[item.id];
+                const hasVal = a && a.value !== undefined && String(a.value).trim() !== "";
+                let cls = hasVal ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-slate-100 text-slate-700 border-slate-200";
+                if (idx === state.examCurrentIndex) cls += " ring-2 ring-emerald-600 font-extrabold";
+                return `<button data-e-idx="${idx}" class="e-nav-btn h-8 rounded-lg border text-xs font-semibold transition-all ${cls}">${item.number}</button>`;
+              }).join("")}
+            </div>
+            <button id="finishExamBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+              ✓ Selesai &amp; Kumpulkan Ujian
+            </button>
+          </aside>
+
+          <section class="lg:col-span-8 xl:col-span-9 space-y-3">
+            ${renderQuestionCard(q, state.examAnswers[q.id] || {}, true, state.examCurrentIndex, EXAM_QUESTIONS.length)}
+          </section>
+        </div>
+      `;
+
+      document.querySelectorAll(".e-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.examCurrentIndex = Number(btn.dataset.eIdx);
+          saveState();
+          render();
+        });
+      });
+      document.getElementById("finishExamBtn").addEventListener("click", submitExam);
+      attachQuestionListeners(q, true, EXAM_QUESTIONS.length);
+    }
+
+    function startExamTimer() {
+      if (examInterval) clearInterval(examInterval);
+      examInterval = setInterval(() => {
+        if (!state.examStarted || state.examSubmitted) {
+          clearInterval(examInterval);
+          return;
+        }
+        state.examSecondsLeft--;
+        const timerEl = document.getElementById("examTimerText");
+        if (timerEl) timerEl.textContent = formatTime(Math.max(0, state.examSecondsLeft));
+        if (state.examSecondsLeft % 5 === 0) saveState();
+        if (state.examSecondsLeft <= 0) {
+          clearInterval(examInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function submitExam() {
+      if (examInterval) clearInterval(examInterval);
+      state.examSubmitted = true;
+      saveState();
+      render();
+      showToast("Ujian selesai! Berikut hasil dan pembahasan lengkap.", "success");
+    }
+
+    function renderQuestionCard(q, ans, isExam, idx, total) {
+      const typeLabel = q.type === "pg" ? "Pilihan Ganda" : q.type === "isian" ? "Isian Singkat" : "Esai";
+      const chapterObj = CHAPTERS.find(c => c.id === q.chapter);
+      const showFeedback = !isExam && ans.checked;
+
+      let bodyHtml = "";
+      if (q.type === "pg") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHtml = `
+          <div class="space-y-2">
+            ${q.options.map((opt, oIdx) => {
+              const isSelected = ans.value === oIdx;
+              let btnCls = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
+              if (isExam && isSelected) {
+                btnCls = "border-emerald-600 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-600";
+              } else if (showFeedback) {
+                if (oIdx === q.correctIndex) btnCls = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+                else if (isSelected && oIdx !== q.correctIndex) btnCls = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+              }
+              return `
+                <button data-opt-idx="${oIdx}" class="pg-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 transition-all ${btnCls}">
+                  <span class="w-6 h-6 rounded-lg border border-current/20 flex items-center justify-center font-bold text-xs shrink-0">${letters[oIdx]}</span>
+                  <span class="flex-1 pt-0.5">${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.type === "isian") {
+        bodyHtml = `
+          <div class="space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="isianInput" type="text" value="${escapeHtml(ans.value || "")}" placeholder="Ketik jawaban singkat Anda di sini..." class="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              ${!isExam ? `<button id="checkIsianBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shrink-0 transition-colors">Periksa Jawaban</button>` : ""}
+            </div>
+          </div>
+        `;
+      } else if (q.type === "esai") {
+        const symbols = ["×", "÷", "²", "³", "√", "±", "≈", "→", "°", "Δ", "π"];
+        bodyHtml = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-1 p-1.5 bg-slate-100 rounded-xl border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 px-1.5">Simbol:</span>
+              ${symbols.map(sym => `<button type="button" data-sym="${sym}" class="sym-btn w-7 h-7 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-xs font-bold text-slate-700 transition-colors">${sym}</button>`).join("")}
+            </div>
+            <textarea id="esaiInput" rows="4" placeholder="Tuliskan jawaban esai Anda dengan kalimat yang jelas..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">${escapeHtml(ans.value || "")}</textarea>
+            ${!isExam ? `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="evalEssayBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors flex items-center gap-1.5">
+                  <span>✨</span>
+                  <span>${getApiKey() ? "Periksa & Nilai dengan AI" : "Periksa Jawaban (Self-Assessment)"}</span>
+                </button>
+                <span class="text-[11px] text-slate-500">${getApiKey() ? "Penilaian semantik aktif via Gemini API" : "Tanpa API Key: menggunakan rubrik mandiri"}</span>
+              </div>
+            ` : `<p class="text-[11px] text-slate-500">Jawaban esai otomatis tersimpan dan akan dinilai setelah ujian selesai.</p>`}
+          </div>
+        `;
+      }
+
+      let feedbackHtml = "";
+      if (showFeedback) {
+        if (q.type === "pg") {
+          const letters = ["A", "B", "C", "D"];
+          const selectedIdx = ans.value;
+          const isOk = ans.isCorrect;
+          feedbackHtml = `
+            <div class="rounded-xl border p-3.5 space-y-2.5 ${isOk ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold ${isOk ? "text-emerald-800" : "text-rose-800"}">
+                  ${isOk ? "✓ Jawaban Benar!" : `✕ Kurang Tepat (Jawaban Benar: ${letters[q.correctIndex]})`}
+                </span>
+                <button id="toggleAllOptionsBtn" class="text-[11px] font-bold underline text-slate-700 hover:text-emerald-700">
+                  ${ans.showAllOptions ? "Sembunyikan Bedah Pilihan" : "Bedah Semua Pilihan (A–D)"}
+                </button>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${q.optionAnalysis[selectedIdx]}</p>
+              ${ans.showAllOptions ? `
+                <div class="pt-2 border-t border-slate-200/80 space-y-1.5 text-xs">
+                  ${q.options.map((_, i) => `
+                    <div class="p-2 rounded-lg ${i === q.correctIndex ? "bg-emerald-100/70 text-emerald-900" : "bg-white/80 text-slate-700"}">
+                      <strong>${letters[i]}:</strong> ${q.optionAnalysis[i]}
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        } else if (q.type === "isian") {
+          const isOk = ans.isCorrect;
+          feedbackHtml = `
+            <div class="rounded-xl border p-3.5 space-y-1 ${isOk ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"}">
+              <div class="text-xs sm:text-sm font-extrabold ${isOk ? "text-emerald-800" : "text-rose-800"}">
+                ${isOk ? "✓ Jawaban Tepat!" : "✕ Belum Tepat"}
+              </div>
+              <p class="text-xs text-slate-700">Kunci Jawaban: <strong>${q.modelAnswer}</strong></p>
+            </div>
+          `;
+        } else if (q.type === "esai") {
+          feedbackHtml = renderEssayEvaluationBox(q, ans);
+        }
+
+        feedbackHtml += `
+          <div class="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-teal-800">📚 Konsep Teori &amp; Kisi-Kisi (${typeLabel} No. ${q.kisiNo})</div>
+            <p class="text-xs text-slate-700 leading-relaxed"><strong>Indikator:</strong> ${q.indicator}</p>
+            <p class="text-xs text-slate-800 leading-relaxed">${q.theory}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold">Soal ${q.number}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">${typeLabel}</span>
+              <span class="text-[11px] text-slate-500 hidden sm:inline">${chapterObj ? chapterObj.name.split(":")[0] : ""}</span>
+            </div>
+            ${!isExam ? `
+              <button id="openTutorBtn" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition-colors flex items-center gap-1.5">
+                <span>🤖</span> Tutor AI
+              </button>
+            ` : `<span class="text-[11px] font-semibold text-slate-400">Kisi-kisi ${typeLabel} #${q.kisiNo}</span>`}
+          </div>
+
+          ${q.stimulus ? `<div>${q.stimulus}</div>` : ""}
+
+          <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+            ${q.question}
+          </div>
+
+          ${bodyHtml}
+          ${feedbackHtml}
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <button id="prevQBtn" ${idx === 0 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition-colors">
+              ← Sebelumnya
+            </button>
+            <span class="text-xs text-slate-500 font-medium">${idx + 1} / ${total}</span>
+            <button id="nextQBtn" ${idx >= total - 1 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-40 transition-colors">
+              Berikutnya →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEssayEvaluationBox(q, ans) {
+      if (ans.aiLoading) {
+        return `<div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-semibold text-emerald-700">⏳ Sedang menilai jawaban esai secara semantik dengan Gemini AI...</div>`;
+      }
+      if (ans.aiEval) {
+        const ev = ans.aiEval;
+        return `
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-emerald-900 text-sm">✨ Hasil Penilaian Semantik AI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold">Skor: ${ev.score}/100</span>
+            </div>
+            ${ev.correctPoints?.length ? `<div><strong class="text-emerald-800">✓ Poin yang sudah tepat:</strong><ul class="list-disc pl-4 mt-0.5 text-slate-700">${ev.correctPoints.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            ${ev.missingPoints?.length ? `<div><strong class="text-amber-800">⚠ Konsep yang masih terlewat:</strong><ul class="list-disc pl-4 mt-0.5 text-slate-700">${ev.missingPoints.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            <div class="p-2.5 bg-white rounded-lg border border-emerald-200 text-slate-800 leading-relaxed">
+              <strong>💬 Feedback Tutor:</strong> ${escapeHtml(ev.feedback)}
+            </div>
+          </div>
+        `;
+      }
+      const checkedIndices = ans.selfChecked || [];
+      const selfScore = Math.round((checkedIndices.length / q.keyConcepts.length) * 100);
+      return `
+        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-amber-900">📝 Penilaian Mandiri (Self-Assessment)</span>
+            <span class="px-2 py-0.5 rounded-lg bg-amber-600 text-white font-bold">Skor Mandiri: ${selfScore}/100</span>
+          </div>
+          <div class="p-2.5 bg-white rounded-lg border border-amber-200 text-slate-800 whitespace-pre-line">
+            <strong>Contoh Jawaban Model:</strong><br>${escapeHtml(q.modelAnswer)}
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold text-amber-900">Centang konsep kunci yang sudah ada di jawabanmu:</div>
+            ${q.keyConcepts.map((kc, kIdx) => `
+              <label class="flex items-start gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-amber-100/60">
+                <input type="checkbox" data-kc-idx="${kIdx}" data-qid="${q.id}" class="kc-checkbox mt-0.5 accent-emerald-600" ${checkedIndices.includes(kIdx) ? "checked" : ""} />
+                <span class="text-slate-700">${escapeHtml(kc)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function attachQuestionListeners(q, isExam, total) {
+      const store = isExam ? state.examAnswers : state.practiceAnswers;
+      if (!store[q.id]) store[q.id] = {};
+
+      if (q.type === "pg") {
+        document.querySelectorAll(".pg-opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const optIdx = Number(btn.dataset.optIdx);
+            store[q.id].value = optIdx;
+            if (!isExam) {
+              store[q.id].checked = true;
+              store[q.id].isCorrect = optIdx === q.correctIndex;
+            }
+            saveState();
+            render();
+          });
+        });
+        const toggleBtn = document.getElementById("toggleAllOptionsBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            store[q.id].showAllOptions = !store[q.id].showAllOptions;
+            saveState();
+            render();
+          });
+        }
+      } else if (q.type === "isian") {
+        const inp = document.getElementById("isianInput");
+        inp.addEventListener("input", () => {
+          store[q.id].value = inp.value;
+          saveState();
+        });
+        const checkBtn = document.getElementById("checkIsianBtn");
+        if (checkBtn) {
+          checkBtn.addEventListener("click", () => {
+            if (!inp.value.trim()) {
+              showToast("Ketik jawaban singkat terlebih dahulu.", "warning");
+              return;
+            }
+            store[q.id].value = inp.value;
+            store[q.id].checked = true;
+            store[q.id].isCorrect = checkIsianCorrect(q, inp.value);
+            saveState();
+            render();
+          });
+        }
+      } else if (q.type === "esai") {
+        const ta = document.getElementById("esaiInput");
+        ta.addEventListener("input", () => {
+          store[q.id].value = ta.value;
+          saveState();
+        });
+        document.querySelectorAll(".sym-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const sym = btn.dataset.sym;
+            const start = ta.selectionStart || ta.value.length;
+            const end = ta.selectionEnd || ta.value.length;
+            ta.value = ta.value.slice(0, start) + sym + ta.value.slice(end);
+            ta.focus();
+            ta.setSelectionRange(start + sym.length, start + sym.length);
+            store[q.id].value = ta.value;
+            saveState();
+          });
+        });
+        const evalBtn = document.getElementById("evalEssayBtn");
+        if (evalBtn) {
+          evalBtn.addEventListener("click", async () => {
+            if (!ta.value.trim()) {
+              showToast("Tuliskan jawaban esai terlebih dahulu.", "warning");
+              return;
+            }
+            store[q.id].value = ta.value;
+            store[q.id].checked = true;
+            if (getApiKey()) {
+              store[q.id].aiLoading = true;
+              render();
+              try {
+                store[q.id].aiEval = await evaluateEssayWithAI(q, ta.value);
+              } catch (err) {
+                showToast("Gagal terhubung ke Gemini API, beralih ke Self-Assessment.", "warning");
+                store[q.id].aiEval = null;
+              }
+              store[q.id].aiLoading = false;
+            }
+            saveState();
+            render();
+          });
+        }
+      }
+
+      document.querySelectorAll(".kc-checkbox").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const kIdx = Number(cb.dataset.kcIdx);
+          const cur = store[q.id].selfChecked || [];
+          if (cb.checked && !cur.includes(kIdx)) cur.push(kIdx);
+          else if (!cb.checked) store[q.id].selfChecked = cur.filter(x => x !== kIdx);
+          if (cb.checked) store[q.id].selfChecked = cur;
+          saveState();
+          render();
+        });
+      });
+
+      const prevBtn = document.getElementById("prevQBtn");
+      const nextBtn = document.getElementById("nextQBtn");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          if (isExam && state.examCurrentIndex > 0) state.examCurrentIndex--;
+          else if (!isExam && state.practiceCurrentIndex > 0) state.practiceCurrentIndex--;
+          saveState();
+          render();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (isExam && state.examCurrentIndex < total - 1) state.examCurrentIndex++;
+          else if (!isExam && state.practiceCurrentIndex < total - 1) state.practiceCurrentIndex++;
+          saveState();
+          render();
+        });
+      }
+
+      const tutorBtn = document.getElementById("openTutorBtn");
+      if (tutorBtn) tutorBtn.addEventListener("click", () => openTutorPanel(q));
+    }
+
+    function renderExamResults(app) {
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      EXAM_QUESTIONS.forEach(q => {
+        const a = state.examAnswers[q.id];
+        if (q.type === "pg" && a && a.value === q.correctIndex) pgCorrect++;
+        if (q.type === "isian" && a && checkIsianCorrect(q, a.value)) isianCorrect++;
+      });
+      const pgScore = Math.round((pgCorrect / 15) * 100);
+      const isianScore = Math.round((isianCorrect / 10) * 100);
+
+      app.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Hasil Simulasi Ujian IPAS (30 Soal)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Pilihan Ganda: ${pgCorrect}/15 (${pgScore}%) • Isian Singkat: ${isianCorrect}/10 (${isianScore}%)</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${getApiKey() ? `<button id="batchEvalEssaysBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">✨ Nilai Semua Esai dengan AI</button>` : ""}
+              <button id="retakeExamBtn" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold">↺ Ulangi Simulasi</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${EXAM_QUESTIONS.map(q => {
+              const a = state.examAnswers[q.id] || {};
+              let statusBadge = "";
+              let detailHtml = "";
+              if (q.type === "pg") {
+                const ok = a.value === q.correctIndex;
+                const letters = ["A", "B", "C", "D"];
+                statusBadge = ok ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar</span>` : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Salah</span>`;
+                detailHtml = `<p class="text-xs text-slate-700">Jawabanmu: <strong>${a.value !== undefined ? letters[a.value] : "Kosong"}</strong> • Kunci: <strong>${letters[q.correctIndex]}</strong> (${q.options[q.correctIndex]})</p>`;
+              } else if (q.type === "isian") {
+                const ok = checkIsianCorrect(q, a.value);
+                statusBadge = ok ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar</span>` : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Salah</span>`;
+                detailHtml = `<p class="text-xs text-slate-700">Jawabanmu: <strong>${escapeHtml(a.value || "Kosong")}</strong> • Kunci: <strong>${q.modelAnswer}</strong></p>`;
+              } else {
+                statusBadge = `<span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold">Esai</span>`;
+                detailHtml = `
+                  <div class="text-xs text-slate-700 p-2.5 bg-slate-50 rounded-lg border border-slate-200 mb-2"><strong>Jawabanmu:</strong> ${escapeHtml(a.value || "(Tidak dijawab)")}</div>
+                  ${renderEssayEvaluationBox(q, a)}
+                `;
+              }
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-900">Soal ${q.number} (Kisi-kisi #${q.kisiNo})</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-xs sm:text-sm font-medium text-slate-800">${q.question}</div>
+                  ${detailHtml}
+                  <div class="p-2.5 rounded-lg bg-teal-50/60 border border-teal-100 text-xs text-slate-700">
+                    <strong>Teori:</strong> ${q.theory}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("retakeExamBtn").addEventListener("click", () => {
+        state.examStarted = false;
+        state.examSubmitted = false;
+        state.examAnswers = {};
+        saveState();
+        render();
+      });
+
+      const batchBtn = document.getElementById("batchEvalEssaysBtn");
+      if (batchBtn) {
+        batchBtn.addEventListener("click", async () => {
+          const essays = EXAM_QUESTIONS.filter(q => q.type === "esai");
+          for (const eq of essays) {
+            const ans = state.examAnswers[eq.id] || {};
+            if (!ans.value || !ans.value.trim()) continue;
+            ans.aiLoading = true;
+            state.examAnswers[eq.id] = ans;
+            render();
+            try {
+              ans.aiEval = await evaluateEssayWithAI(eq, ans.value);
+            } catch (e) {
+              showToast(`Gagal menilai Esai Soal ${eq.number}`, "warning");
+            }
+            ans.aiLoading = false;
+          }
+          saveState();
+          render();
+          showToast("Penilaian esai selesai!", "success");
+        });
+      }
+
+      document.querySelectorAll(".kc-checkbox").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const qId = cb.dataset.qid;
+          const kIdx = Number(cb.dataset.kcIdx);
+          if (!state.examAnswers[qId]) state.examAnswers[qId] = {};
+          const cur = state.examAnswers[qId].selfChecked || [];
+          if (cb.checked && !cur.includes(kIdx)) cur.push(kIdx);
+          else if (!cb.checked) state.examAnswers[qId].selfChecked = cur.filter(x => x !== kIdx);
+          if (cb.checked) state.examAnswers[qId].selfChecked = cur;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. AI TUTOR PANEL
+    // =========================================================================
+    let activeTutorQuestion = null;
+
+    function openTutorPanel(q) {
+      activeTutorQuestion = q;
+      document.getElementById("tutorContextLabel").textContent = `Soal ${q.number} • Kisi-kisi #${q.kisiNo}`;
+      document.getElementById("tutorOverlay").classList.remove("hidden");
+      document.getElementById("tutorDrawer").classList.remove("translate-x-full");
+      renderTutorMessages();
+    }
+
+    function closeTutorPanel() {
+      document.getElementById("tutorOverlay").classList.add("hidden");
+      document.getElementById("tutorDrawer").classList.add("translate-x-full");
+    }
+
+    function renderTutorMessages() {
+      const box = document.getElementById("tutorMessages");
+      if (!activeTutorQuestion) return;
+      const msgs = state.tutorChats[activeTutorQuestion.id] || [];
+      if (msgs.length === 0) {
+        box.innerHTML = `
+          <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed">
+            Halo! Aku <strong>Tutor AI IPAS</strong>. Aku sudah membaca <strong>Soal ${activeTutorQuestion.number}</strong> dan materi kisi-kisinya. Pilih tombol pertanyaan cepat di bawah atau ketik pertanyaanmu sendiri!
+          </div>
+        `;
+      } else {
+        box.innerHTML = msgs.map(m => `
+          <div class="flex ${m.role === "user" ? "justify-end" : "justify-start"}">
+            <div class="max-w-[85%] px-3 py-2 rounded-xl text-xs leading-relaxed whitespace-pre-line ${m.role === "user" ? "bg-emerald-600 text-white" : "bg-white border border-slate-200 text-slate-800"}">
+              ${escapeHtml(m.text)}
+            </div>
+          </div>
+        `).join("");
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendTutorMessage(text) {
+      if (!activeTutorQuestion || !text.trim()) return;
+      const q = activeTutorQuestion;
+      if (!state.tutorChats[q.id]) state.tutorChats[q.id] = [];
+      state.tutorChats[q.id].push({ role: "user", text: text.trim() });
+      renderTutorMessages();
+
+      const ans = state.practiceAnswers[q.id] || {};
+      if (!getApiKey()) {
+        state.tutorChats[q.id].push({
+          role: "ai",
+          text: `Mode Offline (Belum ada API Key):\n\nRingkasan Materi Soal ${q.number}:\n${q.theory.replace(/<[^>]+>/g, "")}\n\nUntuk diskusi interaktif penuh, masukkan Gemini API Key di menu Pengaturan (⚙️).`
+        });
+        saveState();
+        renderTutorMessages();
+        return;
+      }
+
+      state.tutorChats[q.id].push({ role: "ai", text: "⏳ Sedang berpikir..." });
+      renderTutorMessages();
+
+      try {
+        const prompt = `Kamu adalah Tutor AI IPAS untuk siswa kelas 3 SD yang ramah, sabar, dan mudah dipahami.
+Konteks Soal ${q.number}:
+- Indikator: ${q.indicator}
+- Pertanyaan: ${q.question.replace(/<[^>]+>/g, "")}
+- Jawaban Siswa Saat Ini: ${ans.value !== undefined ? JSON.stringify(ans.value) : "Belum dijawab"}
+- Teori / Kisi-kisi: ${q.theory.replace(/<[^>]+>/g, "")}
+${q.modelAnswer ? `- Jawaban Model: ${q.modelAnswer}` : ""}
+
+Pertanyaan Siswa: "${text.trim()}"
+Jawablah secara singkat, hangat, dan jelas untuk anak kelas 3 SD.`;
+        const reply = await callGemini(prompt, false);
+        state.tutorChats[q.id][state.tutorChats[q.id].length - 1] = { role: "ai", text: reply };
+      } catch (e) {
+        state.tutorChats[q.id][state.tutorChats[q.id].length - 1] = { role: "ai", text: "Maaf, terjadi gangguan saat menghubungi Gemini API. Pastikan API Key valid dan koneksi internet aktif." };
+      }
+      saveState();
+      renderTutorMessages();
+    }
+
+    // =========================================================================
+    // 9. MODALS & GLOBAL LISTENERS
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById("apiKeyInput").value = getApiKey();
+      const m = document.getElementById("settingsModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeSettingsModal() {
+      const m = document.getElementById("settingsModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function openResetModal() {
+      const m = document.getElementById("resetModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById("resetModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    document.getElementById("navHomeBtn").addEventListener("click", () => { state.view = "home"; saveState(); render(); });
+    document.getElementById("navPracticeBtn").addEventListener("click", () => { state.view = "practice"; saveState(); render(); });
+    document.getElementById("navExamBtn").addEventListener("click", () => { state.view = "exam"; saveState(); render(); });
+    document.getElementById("navHomeBtnMobile").addEventListener("click", () => { state.view = "home"; saveState(); render(); });
+    document.getElementById("navPracticeBtnMobile").addEventListener("click", () => { state.view = "practice"; saveState(); render(); });
+    document.getElementById("navExamBtnMobile").addEventListener("click", () => { state.view = "exam"; saveState(); render(); });
+
+    document.getElementById("copyHtmlBtn").addEventListener("click", handleCopyHtml);
+    document.getElementById("copyHtmlBtnMobile").addEventListener("click", handleCopyHtml);
+    document.getElementById("downloadHtmlBtn").addEventListener("click", handleDownloadHtml);
+
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
+    document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettingsModal);
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      setApiKey(document.getElementById("apiKeyInput").value);
+      closeSettingsModal();
+      render();
+      showToast("Pengaturan Gemini API Key disimpan!", "success");
+    });
+    document.getElementById("clearApiKeyBtn").addEventListener("click", () => {
+      setApiKey("");
+      document.getElementById("apiKeyInput").value = "";
+      closeSettingsModal();
+      render();
+      showToast("API Key dihapus.", "info");
+    });
+
+    document.getElementById("openResetBtn").addEventListener("click", openResetModal);
+    document.getElementById("cancelResetBtn").addEventListener("click", closeResetModal);
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      if (examInterval) clearInterval(examInterval);
+      state = {
+        view: "home",
+        practiceFilterChapter: "all",
+        practiceFilterType: "all",
+        practiceCurrentIndex: 0,
+        practiceAnswers: {},
+        examStarted: false,
+        examSubmitted: false,
+        examCurrentIndex: 0,
+        examSecondsLeft: 3600,
+        examAnswers: {},
+        tutorOpen: false,
+        tutorChats: {}
+      };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      closeResetModal();
+      render();
+      showToast("Semua progres IPAS berhasil direset!", "success");
+    });
+
+    document.getElementById("closeTutorBtn").addEventListener("click", closeTutorPanel);
+    document.getElementById("tutorOverlay").addEventListener("click", closeTutorPanel);
+    document.getElementById("tutorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("tutorInput");
+      const val = inp.value;
+      inp.value = "";
+      sendTutorMessage(val);
+    });
+    document.querySelectorAll(".quick-prompt-btn").forEach(btn => {
+      btn.addEventListener("click", () => sendTutorMessage(btn.dataset.quickPrompt));
+    });
+
+    loadState();
+    if (state.view === "exam" && state.examStarted && !state.examSubmitted) {
+      startExamTimer();
+    }
+    render();
+  </script>
+</body>
+</html>
